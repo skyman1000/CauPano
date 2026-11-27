@@ -1,8 +1,4 @@
-"""Train-free, instance-grouped native Qwen joint attention (single-image batch).
-
-Joint order is [global text, entity text, target ERP, Local reference]. Native
-weights, QK norms, RoPE and output projections are retained. Only conditional
-attention is routed; the negative CFG pass uses the original processor."""
+"""Route native Qwen image and text attention through object-region masks."""
 
 from collections import Counter
 from contextlib import contextmanager
@@ -64,8 +60,6 @@ class RegionalContext:
         self.chunk_size = chunk_size
         self.base_length = None
         self.masks = None
-        self.regional_calls = 0
-        self.original_calls = 0
 
     def append(self, embeddings, mask):
         assert embeddings.shape[0] == 1 and (mask is None or bool(mask.all()))
@@ -138,8 +132,6 @@ class RegionalProcessor:
         ctx = self.controller.context
         if not self.controller.regional_active:
             self.controller.calls["native_" + str(self.controller.branch)] += 1
-            if ctx is not None:
-                ctx.original_calls += 1
             return self.original(
                 attn,
                 hidden_states,
@@ -151,7 +143,6 @@ class RegionalProcessor:
         assert encoder_hidden_states.shape[1] == ctx.text_length
         assert attention_mask is None and encoder_hidden_states_mask is None
         self.controller.calls["regional_cond"] += 1
-        ctx.regional_calls += 1
         iq, ik, iv = (
             fn(hidden_states).unflatten(-1, (attn.heads, -1)) for fn in (attn.to_q, attn.to_k, attn.to_v)
         )
@@ -192,7 +183,6 @@ class RegionalController:
         self.pipe = pipe
         self.context = None
         self.branch = None
-        self.step_index = -1
         self.calls = Counter()
         self.encode = pipe.encode_prompt
         self.cache = pipe.transformer.cache_context
@@ -207,8 +197,6 @@ class RegionalController:
         @contextmanager
         def cache(name):
             self.branch = name
-            if name == "cond":
-                self.step_index += 1
             try:
                 with self.cache(name):
                     yield

@@ -1,4 +1,4 @@
-"""Freeze a local subset and produce input/GT-front previews; no GPU/model calls."""
+"""Align perspective and panorama pairs and export visual previews."""
 
 import argparse
 import hashlib

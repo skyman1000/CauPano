@@ -1,7 +1,7 @@
 """Find unmet functional prerequisites and fit their realizations against the compiled world."""
 
 import caupano.state.program_relations as program_relations
-import caupano.state.requests as requests_ops
+from caupano.state import activity_program
 
 BATH = ("bathroom", "washroom", "bathing")
 
@@ -16,7 +16,20 @@ CORE_DETAILS = {
 
 
 def primary_plan(raw, f):
-    plan = requests_ops.primary(raw, f)
+    plan = activity_program.content(raw, f)
+    for groups in plan["sectors"].values():
+        for group in groups:
+            parts = group["companions"]
+            for part in list(parts):
+                if part["category"] == "tv_monitor" and part["relation"] != "on_top":
+                    parts.remove(part)
+                    plan["rejected"].append(
+                        dict(
+                            group=group["key"],
+                            category="tv_monitor",
+                            reason="tv_monitor_requires_supported_placement",
+                        )
+                    )
     labels = {"bed"} if program_relations.has(f["scene_use"], ("bedroom", "sleeping")) else set()
     if program_relations.has(f["scene_use"], BATH) and not program_relations.has(
         f["scene_use"], ("spa", "communal", "public")
@@ -46,7 +59,7 @@ def primary_plan(raw, f):
     return plan
 
 
-def legacy_layout_f(f):
+def layout_inputs(f):
     # Integer references are derived from the verified phrases for the prior geometry API.
     notes = {
         key: [

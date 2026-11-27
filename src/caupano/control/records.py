@@ -1,4 +1,4 @@
-"""Minimal completed records; no legacy graph conversion or content hashing."""
+"""Read geometry records, resolved source pointers and cached tensors."""
 
 import json
 from pathlib import Path

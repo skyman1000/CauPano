@@ -6,15 +6,18 @@ from pathlib import Path
 
 import caupano.io as io
 import caupano.panorama.data as panorama_data
+from caupano.panorama.compat import CACHE_ENCODERS
 
-LEGACY_CACHE_SOURCES = {
-    "cache_paired.py": "a94a14b2feb7df59f641b094859c730e75c9077557cc947768cf580a1469dd6a",
-    "paired_data.py": "01a362b2c07dc2c225547c8c3c7f849d7d5a1033abb78769c69dca1a53412ed4",
-}
+CONDITION_RECIPE = "caupano.panorama.conditioning.v1"
 
 
-def cache_sources():
-    return {name: io.sha256(Path(__file__).parent / name) for name in ("cache.py", "data.py")}
+def check_encoder(config):
+    if not (
+        config.get("recipe") == CONDITION_RECIPE
+        or ("recipe" not in config and config.get("cache_sources") in CACHE_ENCODERS)
+    ):
+        raise ValueError("Unrecognized conditioning encoder recipe")
+    return {k: v for k, v in config.items() if k not in {"recipe", "cache_sources"}}
 
 
 def main():
@@ -23,6 +26,7 @@ def main():
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--prompt-file", type=Path, default=panorama_data.DEFAULT_PROMPT)
     p.add_argument("--model", default=io.DEFAULT_MODEL)
+    p.add_argument("--revision")
     p.add_argument("--local-files-only", action="store_true")
     p.add_argument("--device", default="cuda:0")
     args = p.parse_args()
@@ -37,7 +41,7 @@ def main():
     from safetensors.torch import load_file, save_file
 
     rows = panorama_data.paired_rows(args.manifest, "train")
-    snapshot = io.model_snapshot(args.model, local_files_only=args.local_files_only)
+    snapshot = io.model_snapshot(args.model, args.revision, args.local_files_only)
     prompt = args.prompt_file.read_text().strip()
     if not prompt:
         raise ValueError("Empty instruction")
@@ -51,12 +55,12 @@ def main():
         reference_vae_dtype="float32",
         reference_sampling="mode",
         max_sequence_length=1024,
-        cache_sources=cache_sources(),
+        recipe=CONDITION_RECIPE,
     )
     args.output.mkdir(parents=True, exist_ok=True)
     meta = args.output / "cache_config.json"
     if meta.exists():
-        if json.loads(meta.read_text()) != config:
+        if check_encoder(json.loads(meta.read_text())) != check_encoder(config):
             raise ValueError("Cache configuration changed; use a new output")
     elif any(args.output.iterdir()):
         raise ValueError("Cache directory has no provenance")

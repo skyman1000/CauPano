@@ -7,9 +7,6 @@ import caupano.state.activity_program as activity_program
 import caupano.state.core_program as core_program
 from caupano.state import json_schema
 
-KIND = "functional_evidence_closure_panorama_v6_8"
-
-
 F_SCHEMA = deepcopy(core_program.F_SCHEMA)
 ROLE = json_schema.obj(
     dict(role=dict(enum=list(core_program.ROLES)), cue=json_schema.S, reason=json_schema.S)

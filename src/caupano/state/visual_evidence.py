@@ -4,7 +4,7 @@ from copy import deepcopy
 
 import caupano.state.json_schema as json_schema
 import caupano.state.program_relations as program_relations
-import caupano.state.world_contract as world_contract
+from caupano.state import cue_schema
 
 KINDS = {
     "floor",
@@ -78,11 +78,11 @@ def cover_fraction(box, peer):
 
 
 def extract(raw, observed):
-    world_contract.wire(raw, dict(type="object", properties={"cues": dict(type="array")}, required=["cues"]))
+    cue_schema.wire(raw, dict(type="object", properties={"cues": dict(type="array")}, required=["cues"]))
     cues, rejected, seen = [], [], set()
     for number, item in enumerate(raw["cues"]):
         try:
-            world_contract.wire(item, CUE)
+            cue_schema.wire(item, CUE)
         except (TypeError, ValueError) as exc:
             rejected.append(dict(index=number, reason=str(exc)))
             continue

@@ -1,7 +1,4 @@
-"""Replicated World gradients and rank-local samples; frozen base is not reduced.
-
-World is invoked through checkpointed Transformer hooks rather than one module
-forward, so synchronization is explicit after local gradient accumulation."""
+"""Distribute samples and average Control LoRA gradients."""
 
 import os
 from datetime import timedelta

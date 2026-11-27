@@ -71,8 +71,6 @@ def model_snapshot(model, revision=None, local_files_only=False):
     else:
         from huggingface_hub import snapshot_download
 
-        # Respect Hugging Face's configured cache (HF_HUB_CACHE / HF_HOME),
-        # matching the original Qwen-Pano model download behavior.
         snapshot = snapshot_download(model, revision=revision, local_files_only=local_files_only)
     index = json.loads((Path(snapshot) / "model_index.json").read_text())
     if index.get("_class_name") != "QwenImageEditPlusPipeline":

@@ -1,71 +1,13 @@
-"""Abduce a surrounding activity program and realize one camera-centered object world."""
+"""Serialize the resolved camera-local object world and its geometry audit."""
 
-import hashlib
-import json
 from collections import Counter
 
-import caupano.observation.provider as provider
 import caupano.observation.taxonomy as taxonomy
-import caupano.state.atomic as atomic
-import caupano.state.backend as backend_ops
 import caupano.state.boxes as boxes_ops
 import caupano.state.categories as state_categories
 import caupano.state.cue_contract as cue_contract
-import caupano.state.integrity as integrity
 import caupano.state.invariants as invariants
-import caupano.state.schema as schema_ops
-import caupano.state.world_contract as world_contract
-
-
-def ask(backend, stage, question, packet, schema, validate, image, calls, seed):
-    prompt = question + "\nOUTPUT_JSON_SCHEMA:\n" + json.dumps(schema, ensure_ascii=False)
-    prompt += "\nINPUTS_JSON:\n" + json.dumps(packet, ensure_ascii=False, allow_nan=False)
-    signature = integrity.digest(
-        dict(
-            protocol=state_categories.KIND,
-            stage=stage,
-            prompt=prompt,
-            seed=seed,
-            image_sha256=hashlib.sha256(provider.image_bytes(image)).hexdigest(),
-        )
-    )
-    checkpoint = calls / (stage + ".accepted.json")
-    if checkpoint.exists():
-        saved = schema_ops.read(checkpoint)
-        if saved["request"] != signature or integrity.digest(saved["value"]) != saved["value_sha256"]:
-            raise ValueError(f"Changed accepted checkpoint: {checkpoint}")
-        return validate(saved["value"]), saved["value"]
-    directory = calls / stage
-    index = 1
-    while (directory / f"{index:03}").exists():
-        index += 1
-    detail = ""
-    for attempt in (index, index + 1):
-        folder = directory / f"{attempt:03}"
-        folder.mkdir(parents=True)
-        actual_seed = (seed + attempt - 1) % (2**32)
-        print(json.dumps(dict(stage=stage, attempt=attempt, seed=actual_seed)), flush=True)
-        try:
-            value = backend.ask(
-                image,
-                detail + prompt,
-                folder / "response.txt",
-                seed=actual_seed,
-                max_tokens=4096 if stage != "functional_world_program" else 2304,
-                schema=schema,
-            )
-            parsed = validate(value)
-        except (ValueError, KeyError, TypeError) as exc:
-            atomic.atomic_write(folder / "validation.json", dict(error=str(exc)))
-            if attempt != index:
-                raise backend_ops.InvalidAnswer(f"{stage}: {exc}") from exc
-            detail = f"Correct the output format for this scene. Last issue: {exc}\n"
-        else:
-            atomic.atomic_write(
-                checkpoint,
-                dict(request=signature, value=value, value_sha256=integrity.digest(value), seed=actual_seed),
-            )
-            return parsed, value
+from caupano.state import camera_context
 
 
 def make_world(observed, f, planned, local, audit, hfov, image_size):
@@ -77,11 +19,11 @@ def make_world(observed, f, planned, local, audit, hfov, image_size):
         objects.append(
             dict(
                 id=oid,
-                category_id=world_contract.LABEL_TO_ID[box.category],
+                category_id=camera_context.LABEL_TO_ID[box.category],
                 role=role,
                 group_ref=group_id,
                 size_m=box.size.tolist(),
-                placement=dict(mode="center", center_m=box.center.tolist()),
+                center_m=box.center.tolist(),
             )
         )
         origins[oid] = source
@@ -133,7 +75,7 @@ def make_world(observed, f, planned, local, audit, hfov, image_size):
         )
 
     state, computed = cue_contract.compile_world(
-        observed, dict(objects=objects, groups=groups, aliases=[]), hfov, image_size
+        observed, dict(objects=objects, groups=groups), hfov, image_size
     )
     observed_count = len(observed["objects"])
     rows = state["objects"][observed_count:]
@@ -169,7 +111,6 @@ def make_world(observed, f, planned, local, audit, hfov, image_size):
     )
     camera = dict(hfov_degrees=hfov, image_size=image_size, model="centered_pinhole")
     state.update(
-        completion_model_variant=state_categories.KIND,
         functional_structure=f,
         functional_compositions=groups,
         observed_object_count=observed_count,

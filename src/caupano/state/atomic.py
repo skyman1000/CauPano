@@ -1,12 +1,10 @@
-"""Scoped-reference v6: one local RGB + frozen observations -> one SCM world.
-
-Local Qwen is loaded ONLY by generate. prepare/check/status/report are CPU-only.
-Existing modules/results remain untouched. No panorama Adapter is invoked."""
+"""Atomic scene artifacts, scene locking and camera-context assembly."""
 
 from contextlib import contextmanager
 from pathlib import Path
 
-import caupano.state.schema as schema
+from caupano.state import context as workspace
+from caupano.state import schema
 
 
 def atomic_write(path, value):
@@ -18,8 +16,8 @@ def atomic_write(path, value):
 
 def make_context(scene):
     obsdir = scene / "observation"
-    observed = schema.validate_graph(schema.read(obsdir / "qwen/observer3d/G_obs.json"))
-    config = schema.read(obsdir / "experiment.json")
+    observed = schema.validate_graph(schema.read(obsdir / workspace.OBSERVATION))
+    config = workspace.read_scene_config(obsdir)
     observed_packet = [
         dict(
             id=o["track_id"],

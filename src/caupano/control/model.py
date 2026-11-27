@@ -17,7 +17,7 @@ IMAGE = ["attn.to_q", "attn.to_k", "attn.to_v", "attn.to_out.0"]
 TEXT = ["attn.add_q_proj", "attn.add_k_proj", "attn.add_v_proj", "attn.to_add_out"]
 
 
-class FullGTContext(attention.RegionalContext):
+class FullStateContext(attention.RegionalContext):
     def __init__(self, features, support, offsets, chunk_size=256):
         super().__init__(features, support, chunk_size)
         self.offsets = offsets
@@ -63,7 +63,7 @@ class TrainingProcessor:
                 image_rotary_emb,
             )
         fixed = SimpleNamespace(
-            context=regional_context, regional_active=True, branch="cond", step_index=-1, calls=Counter()
+            context=regional_context, regional_active=True, branch="cond", calls=Counter()
         )
         return attention.RegionalProcessor(self.original, fixed)(
             attn,
@@ -165,6 +165,6 @@ def make_context(cache, global_embedding, chunk_size=256):
     if not lengths:
         return global_embedding[None], None
     features = list(cache["entities"].split(lengths))
-    ctx = FullGTContext(features, cache["support"], offsets, chunk_size)
+    ctx = FullStateContext(features, cache["support"], offsets, chunk_size)
     emb, _ = ctx.append(global_embedding[None], None)
     return emb, ctx

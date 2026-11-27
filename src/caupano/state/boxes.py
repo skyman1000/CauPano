@@ -69,9 +69,6 @@ SUPPORT_SURFACES = {"table", "counter", "cabinet", "chest_of_drawers", "shelving
 SMALL_ITEMS = {"plant", "lighting", "cushion", "clothes", "towel", "tv_monitor", "appliances"}
 
 
-RANGE_ORDER = {"inner": 0.36, "middle": 0.63, "outer": 0.81}
-
-
 SCENE_RANGE_M = {"compact": 3.45, "standard": 4.85, "spacious": 6.40}
 
 

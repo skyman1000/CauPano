@@ -1,4 +1,4 @@
-"""Versioned lean data interface. Deliberately NOT accepted by legacy encoders."""
+"""Camera rays and equirectangular sampling for Matterport3D geometry."""
 
 import numpy as np
 

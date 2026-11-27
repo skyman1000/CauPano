@@ -1,7 +1,4 @@
-"""Delta-only wire API; unchanged v6.3 categories, identities and geometry.
-
-Models choose an allowed class LABEL. The pinned table determines the integer ID.
-Observed records are reference context, never predictions to reclassify or edit."""
+"""Build the camera and observed-object context for semantic queries."""
 
 from copy import deepcopy
 

@@ -1,10 +1,10 @@
-"""User-run matched 128-image A/B pilot; frozen Panorama base, fresh World."""
+"""Deterministically sample a target posterior, flow noise and training timestep."""
 
 import torch
 
 
 def draw_latents(posterior, mean, std, seed, index, num_timesteps):
-    """Explicit CPU generator: A/B/continuations get identical actual inputs."""
+    """Use the global sample position to reproduce noise across resume and rank counts."""
     if any(t.device.type != "cpu" for t in (posterior["mean"], posterior["std"], mean, std)):
         raise ValueError("Paired latent sampling uses CPU tensors")
     generator = torch.Generator(device="cpu").manual_seed(seed * 1000003 + index)

@@ -37,7 +37,9 @@ export CAUPANO_CONTROL=/path/to/control/checkpoint-step008000
 bash scripts/infer.sh local.jpg 90 runs/room
 ```
 
-输出位于 `runs/room/render/panorama.png`。状态和布局位于 `runs/room/completion/world_01/`，其中 `G_full.json` 记录完整对象状态，`objects_aabb.json` 记录相机坐标系 AABB，`final_audit.json` 与 `scm_trace.json` 记录布局决策和模型回答。生成沿用 28 步、CFG 4、按场景 ID 派生随机种子。 `caupano --help` 列出可单独运行的阶段。已有状态可用 `prepare-scene --observed` 或直接传给 `generate --state`。
+输出位于 `runs/room/render/panorama.png`。状态和布局位于 `runs/room/completion/world_01/`，其中 `G_full.json` 记录完整对象状态，`objects_aabb.json` 记录相机坐标系 AABB，`final_audit.json` 与 `scm_trace.json` 记录布局决策和模型回答。生成沿用 28 步、CFG 4、按场景 ID 派生随机种子。
+
+`caupano --help` 列出各阶段。已有观测可传给 `prepare-scene --observed`，完整世界状态可传给 `generate --state`。使用同一张 RGB、视场角、种子和观测准备新场景后，`complete-world --scene NEW_SCENE --trace scm_trace.json` 可在 CPU 回放完整布局，包括区域扩展。
 
 ## 数据准备
 
@@ -77,7 +79,7 @@ caupano cache-control --pack data/control
 bash scripts/train-control.sh data/control runs/control
 ```
 
-缓存阶段编码 Local、固定扩图指令、对象名称与目标后验。训练使用两张 BF16 GPU 和全局 batch 8，冻结 Edit-2511 与权重为 0.5 的 Panorama LoRA。Control rank/alpha 为 16，学习率为 `5e-5`，warmup 为 100 步。前 1,848 步使用 `Flow + 0.25 × Region`，第 1,849 步起加入 `0.5 × Cube + 0.5 × Yaw`，训练至 8,000 步。
+缓存阶段编码 Local、固定扩图指令和对象名称，并生成目标后验。用于 Control 训练的 Panorama 检查点须使用配套的 Edit-2511 快照和项目自带扩图指令。训练使用两张 BF16 GPU 和全局 batch 8，冻结 Edit-2511 与权重为 0.5 的 Panorama LoRA。Control rank/alpha 为 16，学习率为 `5e-5`，warmup 为 100 步。前 1,848 步使用 `Flow + 0.25 × Region`，第 1,849 步起加入 `0.5 × Cube + 0.5 × Yaw`，训练至 8,000 步。
 
 从历史方案的第 1,800 步分支时，传入当时使用的 Control pack 和完整 Cube-only 检查点。优化器状态与全局采样序号会一同续接。新开训练目录即可保留两条独立的训练记录。
 
@@ -100,4 +102,3 @@ python -m unittest discover -s tests -v
 ```
 
 CPU 测试覆盖场景输入绑定、功能布局、球面接缝、区域权重和注意力、LoRA 梯度。球面监督代码来自 DiT360 提交 `3779fe7965473f6824994c663a0ae7a76bc7aafa`，配对方向校准沿用 PanFusion 中的 py360convert 投影。许可证位于 `licenses/`。
-# CauPano

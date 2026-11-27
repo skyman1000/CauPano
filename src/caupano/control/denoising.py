@@ -1,4 +1,4 @@
-"""User-run frozen Panorama: Local alone versus Local + named predicted ERP."""
+"""Construct inference noise and verify native reference and CFG routing."""
 
 import math
 from contextlib import contextmanager
@@ -28,9 +28,7 @@ def validate_observation(observed, nrefs, steps):
         or observed["first_target_matches_explicit_noise"] is not True
         or observed["VL_image_counts"] != [nrefs, nrefs]
     ):
-        raise ValueError(
-            "Actual native image/CFG/noise observations do not match the requested two-arm comparison"
-        )
+        raise ValueError("Unexpected reference count, CFG routing or initial target noise")
 
 
 class NativeProbe:

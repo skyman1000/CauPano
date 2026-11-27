@@ -6,6 +6,7 @@ from PIL import Image, ImageDraw
 
 import caupano.observation.labels as labels
 import caupano.state.schema as schema
+from caupano.state.context import read_scene_config
 
 
 def visible_key(obj):
@@ -49,7 +50,7 @@ def chunk_answer(value, accepted):
 
 
 def observe_chunked(provider, root, backend="qwen", max_tokens=8192):
-    config = schema.read(root / "experiment.json")
+    config = read_scene_config(root)
     out = root / backend / "observer2d"
     out.mkdir(parents=True, exist_ok=False)
     with Image.open(root / "input.png") as im:

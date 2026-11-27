@@ -3,10 +3,6 @@
 from copy import deepcopy
 
 import caupano.state.activity_program as activity_program
-from caupano.state import categories
-
-KIND = "functional_opportunity_panorama_v6_7"
-
 
 ROLES = {
     "grooming": (("sink", "washing", (), "outer"),),
@@ -46,12 +42,6 @@ ROLES = {
 
 F_SCHEMA = deepcopy(activity_program.F_SCHEMA)
 F_SCHEMA["properties"]["cue_quality"] = dict(enum=["informative", "limited", "architectural_only"])
-
-
-C_SCHEMA = deepcopy(activity_program.C_SCHEMA)
-for sector in activity_program.SECTORS:
-    group = C_SCHEMA["properties"]["directions"]["properties"][sector]["items"]
-    group["properties"]["companions"]["items"] = categories.PART
 
 
 F_PROMPT = (

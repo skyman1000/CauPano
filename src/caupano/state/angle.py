@@ -1,4 +1,4 @@
-"""Object attributes only: no hosts, dependency edges, floors or architecture."""
+"""Audit camera intersection and input-view overlap for resolved AABBs."""
 
 import itertools
 import math

@@ -1,4 +1,4 @@
-"""Prepare building-disjoint inventories; these are NOT a new training entry point."""
+"""Prepare building-disjoint Matterport3D inventories and match face2 images."""
 
 import argparse
 import hashlib

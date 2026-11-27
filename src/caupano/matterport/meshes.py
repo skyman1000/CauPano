@@ -6,7 +6,7 @@ import numpy as np
 
 
 def read_region_ply(data):
-    """Read the exact binary triangle schema inspected in the pilot release."""
+    """Read a binary PLY containing triangle faces and their segment labels."""
     stream = io.BytesIO(data)
     header = []
     while True:

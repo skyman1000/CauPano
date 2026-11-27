@@ -3,12 +3,14 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from PIL import Image
+
 from caupano.observation.graph import graph
 from caupano.observation.taxonomy import vocabulary
 from caupano.observation.workflow import complete_world, observe_2d, prepare
 from caupano.state import schema
+from caupano.state.complete import METHOD
 from caupano.state.open_plan import REGIONS
-from PIL import Image
 
 
 def group(activity, anchor, region):
@@ -118,6 +120,51 @@ class WorldWorkflowTests(unittest.TestCase):
                     relation["kind"] == "on_top" and relation["b"] == "hidden_000"
                     for relation in audit["authored_layout_relations"]
                 )
+            )
+            original_world = scene / "completion/world_01"
+            state = schema.read(original_world / "G_full.json")
+            self.assertEqual(state["completion_model_variant"], METHOD)
+            self.assertEqual(state["schema_version"], schema.SCHEMA)
+            replay = parent / "replay"
+            prepare(replay, rgb, 90, observed=observed)
+            trace = original_world / "scm_trace.json"
+            self.assertEqual(complete_world(replay, trace=trace), result)
+            for artifact in original_world.glob("*.json"):
+                self.assertEqual(
+                    artifact.read_bytes(), (replay / "completion/world_01" / artifact.name).read_bytes()
+                )
+
+            changed = schema.read(trace)
+            changed["accepted_model_responses"]["regional_expansion"]["left"]["groups"] = []
+            tampered = parent / "tampered.json"
+            schema.write(tampered, changed)
+            invalid = parent / "invalid"
+            prepare(invalid, rgb, 90, observed=observed)
+            with self.assertRaisesRegex(ValueError, "Trace answer changed"):
+                complete_world(invalid, trace=tampered)
+
+    def test_optional_request_failure_is_replayed(self):
+        class Backend(SceneBackend):
+            def ask(self, image, prompt, path, **kwargs):
+                if path.parent.parent.name == "open_expansion_left":
+                    raise ValueError("No valid proposals")
+                return super().ask(image, prompt, path, **kwargs)
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            image = root / "input.png"
+            Image.new("RGB", (120, 100), (12, 33, 54)).save(image)
+            observed = root / "observed.json"
+            original = graph("room", "validation", "observed", [], vocabulary()["category_mapping_sha256"])
+            schema.write(observed, dict(original, scene_gt_used=False))
+            scene, replay = root / "scene", root / "replay"
+            prepare(scene, image, 90, observed=observed)
+            prepare(replay, image, 90, observed=observed)
+            with patch("caupano.state.backend.LocalJSON", return_value=Backend()):
+                result = complete_world(scene, model=root / "model")
+            self.assertEqual(result["regional_answers"]["left"], "unavailable")
+            self.assertEqual(
+                complete_world(replay, trace=scene / "completion/world_01/scm_trace.json"), result
             )
 
     def test_incomplete_inventory_recovers_from_original_rgb(self):

@@ -1,4 +1,4 @@
-"""Evaluation-only placement policy; preserve weights and inference precision."""
+"""Place the generation pipeline according to available GPU memory."""
 
 import json
 import os

@@ -1,7 +1,4 @@
-"""Build minimal polished/face2 object data and visible-instance supervision.
-
-CPU only; user-run full construction. No model/cache generation, download,
-content hashing, full-state export, sensor depth/normal export, or spatial bias."""
+"""Build camera-aligned objects and instance supervision from Matterport3D sources."""
 
 import argparse
 import fcntl
@@ -343,13 +340,11 @@ def summarize(output, candidates):
         reused=sum(row["state_status"] == "REUSED_EXISTING_STATE" for rs in manifests.values() for row in rs),
         new=sum(row["state_status"] == "BUILT_MINIMAL_STATE" for rs in manifests.values() for row in rs),
         maximum_objects=max(objects, default=0),
-        samples_over_old_capacity160=sum(n > 160 for n in objects),
         empty_object_samples=sum(n == 0 for n in objects),
         failures=failures,
         missing=len(candidates) - completed - len(failures),
         hashes_computed=False,
         spatial_bias=False,
-        legacy_loader_compatible=False,
         note="CPU object data only. No text embeddings, image/VAE caches, model training or "
         "claim of individual visual certification. Do not silently treat partial manifests as full data.",
     )

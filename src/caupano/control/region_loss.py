@@ -1,4 +1,4 @@
-"""Semantic object tokens, unchanged Fourier geometry and target-only attention."""
+"""Compute equal-instance target-region weights and velocity loss."""
 
 import torch
 from torch.nn import functional as F

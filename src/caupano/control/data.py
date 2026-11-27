@@ -8,7 +8,7 @@ import numpy as np
 
 import caupano.control.records as control_records
 import caupano.matterport.build as build
-from caupano.io import RESOURCES, model_snapshot
+from caupano.io import RESOURCES, check_ids, model_snapshot
 from caupano.panorama.data import DEFAULT_PROMPT
 
 VERSION = "native_full_gt_fixed_region_lora_v1"
@@ -112,23 +112,31 @@ def prepare(pack, source, raw_root, base_checkpoint, model, category_mapping):
     if pack == source or pack.is_relative_to(source):
         raise ValueError("Use a separate directory for the Control data pack")
     panorama = Path(base_checkpoint).resolve()
-    if not (panorama / "COMPLETE.json").is_file():
+    if not all((panorama / name).is_file() for name in ("COMPLETE.json", "adapter_resume.safetensors")):
         raise ValueError("A completed Panorama checkpoint is required")
     pano_config = build.read(panorama / "pano_config.json")
     snapshot = model_snapshot(model, local_files_only=True)
+    instruction = DEFAULT_PROMPT.read_text().strip()
+    if pano_config["prompt"] != instruction:
+        raise ValueError("Control training requires a Panorama checkpoint trained with the fixed instruction")
     with Path(category_mapping).open(newline="") as f:
         mapping = {int(r["index"]): r for r in csv.DictReader(f, delimiter="\t")}
     if (source / "PLAN.json").is_file():
-        old_plan, records = control_records.load_pack(source)
-        if snapshot != old_plan["base_snapshot"]:
-            raise ValueError("The source cache and Edit-2511 snapshot differ")
-        names = old_plan["names"]
+        source_plan, records = control_records.load_pack(source)
+        if (source_plan["base_snapshot"], source_plan["height"], source_plan["prompt"]) != (
+            snapshot,
+            pano_config["height"],
+            instruction,
+        ):
+            raise ValueError(
+                "The source cache uses a different Edit-2511 snapshot, resolution or instruction"
+            )
+        names = source_plan["names"]
     else:
         records, names = control_records.dataset(source)
     if not records or any(not Path(row["object_region_supervision"]["path"]).is_file() for row in records):
         raise ValueError("Missing polished instance supervision")
     houses = {h: source_names(raw_root, h, mapping) for h in sorted({r["scene_id"] for r in records})}
-    instruction = DEFAULT_PROMPT.read_text().strip()
     rows = []
     for row in records:
         objects, excluded = compile_objects(row, houses[row["scene_id"]], names)
@@ -195,7 +203,21 @@ def prepare(pack, source, raw_root, base_checkpoint, model, category_mapping):
 
 
 def inputs(pack):
-    return build.read(pack / "PLAN.json"), build.read_rows(pack / "samples.jsonl")
+    plan = build.read(pack / "PLAN.json")
+    rows = build.read_rows(pack / "samples.jsonl")
+    check_ids(rows)
+    counts = {"train": 0, "val": 0}
+    for row in rows:
+        if row["split"] not in counts or row["prompt"] != plan["instruction"]:
+            raise ValueError(f"Unexpected split or instruction for sample {row['id']}")
+        counts[row["split"]] += 1
+    if (
+        plan["version"] != VERSION
+        or not counts["train"]
+        or any(counts[split] != plan[split] for split in counts)
+    ):
+        raise ValueError("Control training pack and sample manifest disagree")
+    return plan, rows
 
 
 def selected(rows, smoke=False):

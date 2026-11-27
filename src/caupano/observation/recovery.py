@@ -10,6 +10,7 @@ from caupano.observation.labels import PROMPT, state_from_answer
 from caupano.observation.reconciliation import unique_inventory
 from caupano.observation.text import text
 from caupano.observation.typed_choice import finite_choice
+from caupano.state.context import read_scene_config
 from caupano.state.schema import read
 
 
@@ -17,7 +18,7 @@ def review_observation(client, output, archive, seed):
     """Reinspect the source RGB after a failed inventory, preserving the failed transport."""
 
     observation = output.parent.parent
-    config = read(observation / "experiment.json")
+    config = read_scene_config(observation)
     previous = archive / "output"
     prior_boxes = previous / "accepted_chunks.json"
     if prior_boxes.is_file():
@@ -164,7 +165,7 @@ def query(client, image, output, key, prompt, validate, seed, budgets):
 
 def recover(client, output, archive, seed):
     observation = output.parent.parent
-    config = read(observation / "experiment.json")
+    config = read_scene_config(observation)
     previous = archive / "output"
     output.mkdir()
     with Image.open(observation / "input.png") as source:

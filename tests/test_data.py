@@ -8,10 +8,11 @@ import zipfile
 from pathlib import Path
 
 import pyarrow as pa
+from PIL import Image
+
 from caupano.io import RESOURCES, read_jsonl
 from caupano.matterport.index import index
 from caupano.panorama.data import local_image, target_image
-from PIL import Image
 
 
 class DataPreparationTests(unittest.TestCase):
@@ -80,3 +81,23 @@ class DataPreparationTests(unittest.TestCase):
                 self.assertEqual(row["local_condition"]["face_index"], 2)
                 self.assertEqual(local_image(row).size, (1024, 1024))
                 self.assertEqual(target_image(row).size, (16, 8))
+
+
+class PanoramaCompatibilityTests(unittest.TestCase):
+    def test_cache_recipe_and_earlier_resume_contract(self):
+        from caupano.panorama.cache import CONDITION_RECIPE, check_encoder
+        from caupano.panorama.compat import CACHE_ENCODERS, RETIRED_OPTIONS
+        from caupano.panorama.resume import config_differences
+
+        fields = {"manifest_sha256": "manifest", "base_snapshot": "snapshot"}
+        self.assertEqual(check_encoder(dict(fields, recipe=CONDITION_RECIPE)), fields)
+        for fingerprint in CACHE_ENCODERS:
+            self.assertEqual(check_encoder(dict(fields, cache_sources=fingerprint)), fields)
+        with self.assertRaisesRegex(ValueError, "Unrecognized"):
+            check_encoder(dict(fields, cache_sources={"data.py": "different"}))
+
+        earlier = dict(RETIRED_OPTIONS, epochs=25, lr=5e-5)
+        self.assertEqual(config_differences(earlier, dict(epochs=15, lr=5e-5)), [])
+        self.assertEqual(
+            config_differences(dict(earlier, lambda_seam=0.5), dict(epochs=15, lr=5e-5)), ["lambda_seam"]
+        )

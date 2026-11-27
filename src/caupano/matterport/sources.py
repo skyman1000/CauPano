@@ -1,7 +1,4 @@
-"""CPU-only MP3D object/mesh sources and face2-to-world registration.
-
-No content hashes, full legacy world export, sensor depth, or sensor normals.
-All triangles remain occluders, including those without a usable object label."""
+"""Read Matterport3D objects and meshes, then register face2 to the source frame."""
 
 import csv
 import io

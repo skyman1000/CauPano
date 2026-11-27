@@ -55,7 +55,7 @@ def answer(value):
     )
 
 
-def state_from_answer(value, experiment, backend):
+def state_from_answer(value, config, backend):
     vocab = schema.read(RESOURCES / "vocabulary.json")
     objects = []
     mapping = []
@@ -85,8 +85,6 @@ def state_from_answer(value, experiment, backend):
             )
         )
         mapping.append(dict(id=oid, raw_label=raw, category_id=cid, mapping=audit))
-    state = graph_ops.graph(
-        experiment["id"], "validation", "observed", objects, vocab["category_mapping_sha256"]
-    )
+    state = graph_ops.graph(config["id"], "validation", "observed", objects, vocab["category_mapping_sha256"])
     state.update(observer=backend + "_fresh_2d", scene_gt_used=False)
     return schema.validate_graph(state), mapping

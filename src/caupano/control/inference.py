@@ -1,7 +1,4 @@
-"""Matched validation: frozen Panorama / trained GT / trained predicted state.
-
-CPU preparation and gallery; CUDA cache/render stages are user-run only.
-The entity encoder, RoPE offsets and full-state routing match this trainer."""
+"""Render a panorama with native Edit conditioning and optional regional Control LoRA."""
 
 from collections import Counter
 from contextlib import contextmanager
@@ -16,8 +13,14 @@ from safetensors.torch import load_file
 import caupano.control.attention as attention
 import caupano.control.data as control_data
 import caupano.control.model as control_model
-import caupano.control.state_fields as state_fields
 import caupano.matterport.build as build
+
+
+def state_value(obj, key):
+    field = obj.get(key)
+    if isinstance(field, dict):
+        return field.get("value") if field.get("valid", True) else None
+    return field
 
 
 def predicted_objects(state):
@@ -48,7 +51,7 @@ def predicted_objects(state):
             ),
             None,
         )
-        center, size = state_fields.value(obj, "center_local_m"), state_fields.value(obj, "size_aabb_local_m")
+        center, size = state_value(obj, "center_local_m"), state_value(obj, "size_aabb_local_m")
         if name is None:
             excluded.append(dict(id=oid, reason="generic or absent name"))
             continue
@@ -146,7 +149,6 @@ class TrainedController(attention.RegionalController):
 
     def reset(self, context):
         self.context = context
-        self.step_index = -1
         self.calls.clear()
         self.branch_scales.clear()
 
@@ -262,7 +264,7 @@ def generate(image, state, output, model, panorama, control, *, seed=0, steps=28
         torch.cuda.empty_cache()
         support, _ = supports(objects, protocol)
         lengths = values["entity_lengths"].tolist()
-        context = control_model.FullGTContext(
+        context = control_model.FullStateContext(
             list(values["entities"].split(lengths)),
             support,
             values["entity_offsets"].tolist(),

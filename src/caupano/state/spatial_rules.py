@@ -1,8 +1,4 @@
-"""Experimental ordinary completion: content -> boxes -> bounded visual feedback.
-
-User-run Qwen3-VL-8B only. Reuses frozen observations and existing exporters;
-does not change legacy methods, estimate a measured floor, or optimize boxes.
-CPU preflight never constructs a model. Numerical checks do not certify semantics."""
+"""Geometric predicates for camera-local AABBs and visible projection."""
 
 import math
 

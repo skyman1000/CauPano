@@ -4,6 +4,9 @@ from types import SimpleNamespace
 
 import numpy as np
 import torch
+from diffusers import QwenImageTransformer2DModel
+from peft import LoraConfig
+
 from caupano.backbone.circular import install_circular_padding
 from caupano.control.attention import project_regions
 from caupano.control.data import compile_objects
@@ -11,15 +14,13 @@ from caupano.control.distributed import micro_indices
 from caupano.control.model import (
     IMAGE,
     TEXT,
-    FullGTContext,
+    FullStateContext,
     TrainingProcessor,
     freeze_base,
 )
 from caupano.control.region_loss import object_region_loss, region_weights
 from caupano.control.train import cube_velocity_loss, yaw_velocity_loss
 from caupano.geometry.losses import panorama_loss
-from diffusers import QwenImageTransformer2DModel
-from peft import LoraConfig
 
 
 class ControlTests(unittest.TestCase):
@@ -69,7 +70,7 @@ class ControlTests(unittest.TestCase):
         self.assertTrue((prediction.grad[..., 2:] > 0).all())
 
     def test_query_mask_and_rope(self):
-        ctx = FullGTContext(
+        ctx = FullStateContext(
             [torch.ones(2, 4), torch.ones(1, 4)],
             torch.tensor([[1, 0], [1, 1], [0, 1], [0, 0]], dtype=torch.bool),
             [2, 4],
@@ -101,7 +102,7 @@ class ControlTests(unittest.TestCase):
         model.set_attn_processor({k: TrainingProcessor(v) for k, v in model.attn_processors.items()})
         install_circular_padding(model, 1, "temporary")
         # 2x4 unpadded ERP with two extra columns, followed by two Local tokens.
-        ctx = FullGTContext([torch.randn(2, 8)], torch.ones(12, 1, dtype=torch.bool), [1], chunk_size=6)
+        ctx = FullStateContext([torch.randn(2, 8)], torch.ones(12, 1, dtype=torch.bool), [1], chunk_size=6)
         text, _ = ctx.append(torch.randn(1, 3, 8), None)
         image = torch.randn(1, 10, 4)
         prediction = model(

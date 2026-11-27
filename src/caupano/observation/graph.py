@@ -1,4 +1,4 @@
-"""Small geometry/JSON helpers shared by the two manual inference commands."""
+"""Create camera-local observation graphs and parse model replies."""
 
 import json
 import re

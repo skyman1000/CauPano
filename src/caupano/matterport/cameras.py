@@ -1,7 +1,4 @@
-"""Export perspective observation cameras from MP3D ZIPs without extracting images.
-
-Retain source conventions. These are NOT canonical panorama camera poses.
-Only Python's standard library is required."""
+"""Read camera intrinsics and poses from Matterport3D configurations."""
 
 from pathlib import Path
 

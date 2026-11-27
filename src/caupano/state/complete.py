@@ -1,4 +1,4 @@
-"""Explore free-form additions around a single 360-degree object state."""
+"""Complete one camera-local world from image evidence and functional hypotheses."""
 
 from PIL import Image
 
@@ -7,6 +7,7 @@ import caupano.state.atomic as atomic
 import caupano.state.backend as backend_ops
 import caupano.state.camera_context as camera_context
 import caupano.state.clearance as clearance
+import caupano.state.compat as compat
 import caupano.state.context as context_ops
 import caupano.state.context_queries as context_queries
 import caupano.state.core_layout as core_layout
@@ -22,7 +23,7 @@ import caupano.state.schema as schema
 import caupano.state.selection as selection
 import caupano.state.topology as topology
 
-KIND = "functional_open_expansion_panorama_v6_17"
+METHOD = "caupano.functional_causal_panorama.v1"
 
 
 PARENTS = dict(
@@ -41,22 +42,20 @@ PARENTS = dict(
 )
 
 
-def query_open_plan(engine, camera, rgb, backend, calls, seed, answers, replay):
+def query_open_plan(engine, camera, rgb, questions, seed, answers):
     if answers is not None:
         raw = answers["free_plan"]
         empty = dict(accepted=[], rejected=[], assessments={})
         parsed = open_plan_ops.validate(raw, engine) if raw is not None else empty
-        return dict(parsed, decision="saved_v6_16_plan"), raw
+        return dict(parsed, decision="replayed_open_plan"), raw
     try:
-        result, raw = requests.ask(
-            backend,
+        result, raw = questions.ask(
             "early_open_360_plan",
             selection.OPEN_PROMPT,
             open_plan_ops.packet(engine, camera_context.generation_context(camera)),
             open_plan_ops.SCHEMA,
             lambda raw: open_plan_ops.validate(raw, engine),
             rgb,
-            calls,
             seed,
         )
         return dict(result, decision="fresh_open_plan"), raw
@@ -66,12 +65,11 @@ def query_open_plan(engine, camera, rgb, backend, calls, seed, answers, replay):
         ), None
 
 
-def recover_visual(visual, observed, camera, rgb, backend, calls, seed, notes, raw):
+def recover_visual(visual, observed, camera, rgb, questions, seed, notes, raw):
     if visual["cues"] or observed["objects"]:
         return visual
     try:
-        cues, answer = requests.ask(
-            backend,
+        cues, answer = questions.ask(
             "recover_original_evidence",
             topology.PROMPT
             + """
@@ -82,7 +80,6 @@ Return no cue for content outside the visible pixels.""",
             topology.SCHEMA,
             lambda raw: topology.extract(raw, observed),
             rgb,
-            calls,
             seed,
         )
     except backend_ops.InvalidAnswer as error:
@@ -92,22 +89,18 @@ Return no cue for content outside the visible pixels.""",
     return dict(cues, status="second_original_rgb_evidence") if cues["cues"] else visual
 
 
-def explore(engine, camera, rgb, backend, calls, seed, replay):
-    if replay:
-        return {}, {}
+def explore(engine, camera, rgb, questions, seed):
     context = camera_context.generation_context(camera)
     plans, replies = {}, {}
     for index, side in enumerate(open_plan_ops.REGIONS):
         try:
-            plan, raw = requests.ask(
-                backend,
+            plan, raw = questions.ask(
                 f"open_expansion_{side}",
                 expansion_ops.PROMPT,
                 expansion_ops.packet(engine, context, side),
                 expansion_ops.SCHEMA,
                 lambda raw: expansion_ops.validate(raw, engine, side),
                 rgb,
-                calls,
                 (seed + index + 1) % (2**32),
             )
         except backend_ops.InvalidAnswer as error:
@@ -119,29 +112,27 @@ def explore(engine, camera, rgb, backend, calls, seed, replay):
     return plans, replies
 
 
-def execute(scene, backend, seed, answers=None, replay=False):
+def execute(scene, backend, seed, answers=None, replay=False, *, recorded=None, unsigned=None):
     observed, camera = atomic.make_context(scene)
     owner = scene / "completion"
     owner.mkdir(exist_ok=True)
-    calls = owner / "calls"
+    questions = requests.RequestLog(backend, owner / "calls", recorded=recorded, unsigned=unsigned)
     with Image.open(scene / "observation/input.png") as image:
         rgb = image.convert("RGB")
     hfov, dimensions = camera["hfov"], camera["image_size"]
     visual, topo, inferred, notes, core, raw = context_queries.context_for_plan(
-        observed, camera, rgb, backend, calls, seed, answers
+        observed, camera, rgb, questions, seed, answers
     )
     if not replay:
         raw = dict(raw)
-        visual = recover_visual(visual, observed, camera, rgb, backend, calls, seed, notes, raw)
+        visual = recover_visual(visual, observed, camera, rgb, questions, seed, notes, raw)
         topo = topology.build(visual, hfov)
     empty = dict(sectors={side: [] for side in open_plan_ops.REGIONS}, visible=[], rejected=[], normalized=[])
     before_layout = layout.Layout(observed, inferred, empty, hfov, dimensions, visual, topo, planning=True)
-    open_content, free_raw = query_open_plan(
-        before_layout, camera, rgb, backend, calls, seed, answers, replay
-    )
+    open_content, free_raw = query_open_plan(before_layout, camera, rgb, questions, seed, answers)
     if core is None:
         try:
-            core, raw["C0"] = context_queries.fallback_plan(before_layout, camera, rgb, backend, calls, seed)
+            core, raw["C0"] = context_queries.fallback_plan(before_layout, camera, rgb, questions, seed)
         except backend_ops.InvalidAnswer as error:
             core = empty
             notes = [*notes, dict(stage="core_plan", reason=str(error))]
@@ -152,7 +143,7 @@ def execute(scene, backend, seed, answers=None, replay=False):
     floor_resolution = affordances.furnish_low_floor(engine, floor_opportunities)
     station = affordances.complete(engine)
     completed = selection.complete(engine, open_content)
-    plans, replies = explore(engine, camera, rgb, backend, calls, seed, replay)
+    plans, replies = ({}, {}) if replay else explore(engine, camera, rgb, questions, seed)
     extra = expansion_ops.complete(engine, open_content, completed, plans)
     extra_objects = sum(len(row.get("categories", ())) for row in extra["groups"]) + len(extra["details"])
     spatial = clearance.refine(engine)
@@ -160,7 +151,7 @@ def execute(scene, backend, seed, answers=None, replay=False):
     additions = secondary["resolution"] + floor_resolution + placed
     state, flat, audit = export.make_world(observed, f, engine, hfov, dimensions, additions, station)
     open_count = provenance.mark_provenance(state, audit, completed)
-    state.update(completion_model_variant=KIND, regional_hypotheses=completed["assessments"])
+    state.update(completion_model_variant=METHOD, regional_hypotheses=completed["assessments"])
     expansion_ops.provenance(state, engine, extra)
     open_plan_ops.annotate_nonroot_relations(engine, audit)
     invariants.frozen_observation(observed, state)
@@ -185,7 +176,7 @@ def execute(scene, backend, seed, answers=None, replay=False):
         spatial_refinement=spatial,
     )
     trace = dict(
-        kind=KIND,
+        kind=METHOD,
         parents=PARENTS,
         values=dict(
             V=visual,
@@ -203,10 +194,18 @@ def execute(scene, backend, seed, answers=None, replay=False):
         spatial_refinement=spatial,
         original_evidence=dict(rgb_sha256=camera["rgb_sha256"], observed_sha256=integrity.digest(observed)),
         accepted_model_responses=dict(raw, free_plan=free_raw, regional_expansion=replies),
+        request_log=None
+        if replay
+        else {
+            stage: {key: value for key, value in entry.items() if key != "value"}
+            for stage, entry in questions.results.items()
+        },
         one_world_only=True,
         causal_structure_identified=False,
     )
     out = owner / "world_01"
+    if recorded is not None and questions.results.keys() != recorded.keys():
+        raise ValueError("Trace stages do not match the completed world")
     out.mkdir(exist_ok=True)
     for name, value in zip(context_ops.EXPORTS, (state, flat, audit, trace)):
         atomic.atomic_write(out / name, value)
@@ -253,7 +252,7 @@ def saved(scene):
     ):
         raise ValueError(f"Changed committed world: {scene.name}")
     state = schema.read(out / "G_full.json")
-    if state["completion_model_variant"] != KIND:
+    if state["completion_model_variant"] not in (METHOD, compat.COMPLETION_METHOD):
         raise ValueError(f"Wrong committed state version: {scene.name}")
     invariants.frozen_observation(schema.read(scene / "observation" / context_ops.OBSERVATION), state)
     return summary

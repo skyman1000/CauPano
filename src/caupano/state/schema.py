@@ -1,11 +1,13 @@
-"""Small versioned review contract. No model imports or implicit downloads."""
+"""Validate camera-local observed and completed object graphs."""
 
 import hashlib
 import json
 import math
 from pathlib import Path
 
-SCHEMA = "caupano.local_world.v0.1-pilot1"
+from caupano.state import compat
+
+SCHEMA = "caupano.world.v1"
 
 
 FRAME = "local_view_x_right_y_image_up_z_forward_metres"
@@ -51,7 +53,7 @@ def finite_vector(value, n):
 
 
 def validate_graph(graph):
-    if graph["schema_version"] != SCHEMA or graph["frame"] != FRAME:
+    if graph["schema_version"] not in (SCHEMA, compat.OBSERVATION_SCHEMA) or graph["frame"] != FRAME:
         raise ValueError("Schema/frame mismatch")
     if graph["scope"] not in ("observed", "full", "hidden"):
         raise ValueError("Unknown scope")

@@ -1,10 +1,7 @@
 """Global functional hypotheses and a small, explicit furniture composition grammar."""
 
 import caupano.state.json_schema as json_schema
-import caupano.state.world_contract as world_contract
-
-KIND = "functional_surround_layout_v6_5"
-
+from caupano.state import camera_context
 
 SECTORS = ("right", "rear", "left")
 
@@ -27,7 +24,7 @@ MOTIFS = {
     "entry": (("cabinet", "shelving", "stool", "chair", "table"), ()),
     "preparation": (("counter", "cabinet", "table"), ()),
     "washing": (("sink", "counter"), (("mirror", "above"),)),
-    "single": (tuple(world_contract.LABEL_TO_ID), ()),
+    "single": (tuple(camera_context.LABEL_TO_ID), ()),
 }
 
 

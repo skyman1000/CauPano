@@ -1,10 +1,10 @@
-"""New experiment entry; original Observer implementations and frozen models."""
+"""Derive reproducible Qwen request seeds for an observation stage."""
 
 import hashlib
 
 
 class SeededProvider:
-    """Keep existing JSON repair policy, record experiment-specific local seeds."""
+    """Offset per-request seeds relative to the observation stage seed."""
 
     def __init__(self, inner, seed):
         self.inner = inner

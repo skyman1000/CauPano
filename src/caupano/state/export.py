@@ -1,11 +1,11 @@
 """Build the full camera-frame state and annotate realized relations."""
 
-from caupano.state import activity_program, query
+from caupano.state import activity_program, world_state
 
 
 def _assemble_world(observed, f, engine, hfov, dims):
     placements = [(row.sector, row.group, row.boxes, row.indices) for row in engine.placed]
-    state, flat, audit = query.make_world(
+    state, flat, audit = world_state.make_world(
         observed, f, placements, engine.local, engine.diagnostics(), hfov, dims
     )
     box_to_id = {}

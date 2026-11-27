@@ -29,7 +29,7 @@ def parse_args():
         "--warmup-steps",
         type=int,
         default=2350,
-        help="Optimizer-step linear warmup; 2350 for the confirmed 7521-row/25-epoch run",
+        help="Linear warmup in optimizer steps",
     )
     p.add_argument("--smoke-test", action="store_true")
     p.add_argument(
@@ -49,12 +49,6 @@ def parse_args():
     for key, value in PANORAMA_PROFILE.items():
         if not hasattr(args, key):
             setattr(args, key, value)
-    args.profile = "repo-panorama-paired-face2"
-    args.perspective_manifest = None
-    args.official_full_training_only = False
-    args.allow_unverified_split = False
-    args.init_lora = None
-    args.vae_tiling = False
     return args
 
 
@@ -68,7 +62,7 @@ def main():
         paired_rows,
     )
 
-    if args.smoke_test and (args.resume or args.init_lora):
+    if args.smoke_test and args.resume:
         raise ValueError("Smoke test must start from the base model")
     io.require_versions()
     import torch
@@ -94,18 +88,11 @@ def main():
     from caupano.panorama.profile import lr_multiplier
 
     accelerator = Accelerator(gradient_accumulation_steps=args.accumulation_steps, mixed_precision="bf16")
-    if accelerator.distributed_type not in (DistributedType.NO, DistributedType.MULTI_GPU):
-        raise ValueError(
-            "This entry supports single GPU / DDP; FSDP and DeepSpeed need separate checkpoint handling"
-        )
+    if accelerator.num_processes != 1 or accelerator.distributed_type != DistributedType.NO:
+        raise ValueError("Panorama training uses one GPU with gradient accumulation")
     if accelerator.device.type != "cuda" or not torch.cuda.is_bf16_supported():
         raise ValueError("Training requires a CUDA GPU with bfloat16 support")
     set_seed(args.seed, device_specific=True)
-    if accelerator.num_processes != 1:
-        raise ValueError(
-            "This audited paired entry currently supports one GPU; do not silently change effective batch"
-        )
-    allow_unverified = False
     panoramas = paired_rows(args.panorama_manifest, "train")
     from caupano.io import read_jsonl
 
@@ -126,10 +113,9 @@ def main():
         or cache_config["manifest_sha256"] != io.sha256(args.panorama_manifest)
     ):
         raise ValueError("Condition cache does not match this model, environment or frozen paired manifest")
-    from caupano.panorama.cache import LEGACY_CACHE_SOURCES, cache_sources
+    from caupano.panorama.cache import check_encoder
 
-    if cache_config.get("cache_sources") not in (cache_sources(), LEGACY_CACHE_SOURCES):
-        raise ValueError("Condition cache encoder source changed; rebuild in a new directory")
+    check_encoder(cache_config)
     cache_complete = json.loads((args.text_cache / "complete.json").read_text())
     if cache_complete["config_sha256"] != io.sha256(
         args.text_cache / "cache_config.json"
@@ -144,7 +130,6 @@ def main():
             path = args.text_cache / (cache_key(row, flip) + ".safetensors")
             if not path.is_file():
                 raise FileNotFoundError(path)
-    # User-selected 2350 for 7521 rows, 25 epochs, accumulation 4; explicit in config.
     computed_warmup = args.warmup_steps
     config = {
         k: str(v.resolve()) if isinstance(v, Path) else v
@@ -159,19 +144,14 @@ def main():
         world_size=accelerator.num_processes,
         source_hashes=io.source_hashes(),
         panorama_sha256=io.sha256(args.panorama_manifest),
-        perspective_sha256=None,
         heldout_sha256=io.sha256(args.heldout_manifest),
         text_cache_config_sha256=io.sha256(args.text_cache / "cache_config.json"),
         computed_warmup_steps=computed_warmup,
-        allow_missing_house_identity=allow_unverified,
         actual_panorama_count=len(panoramas),
-        actual_perspective_count=0,
         global_effective_batch=args.batch_size * args.accumulation_steps * accelerator.num_processes,
         data_backend="manifest",
-        persistent_workers=args.schedule == "panorama" and args.workers > 0,
-        split_status="unverified"
-        if any(not (r.get("scene_id") or r.get("scan_id")) for r in panoramas)
-        else "checked_against_supplied_heldout_houses",
+        persistent_workers=args.workers > 0,
+        split_status="checked_against_supplied_heldout_houses",
     )
     config["augmentation"] = "synchronized_horizontal_flip_only_no_random_yaw" if args.augment else "none"
     config["conditioning_prompt"] = cache_config["prompt"]
@@ -211,8 +191,6 @@ def main():
         .eval()
         .to(accelerator.device)
     )
-    if args.vae_tiling:
-        vae.enable_tiling()
     vae_scale = 2 ** len(vae.temperal_downsample)
     if vae_scale != 8:
         raise ValueError("This implementation expects Qwen-Image's 8x spatial VAE")
@@ -271,13 +249,13 @@ def main():
         width=args.height * 2,
         max_sequence_length=cache_config["max_sequence_length"],
         targets=targets,
-        geometry=args.geometry_backend,
-        profile=args.profile,
-        inference_padding_columns=1 if args.profile.startswith("repo-") else args.padding_columns,
+        geometry="spherical_velocity",
+        profile="paired_face2",
+        inference_padding_columns=args.padding_columns,
         inference_padding_mode="persistent",
         schema_version=3,
         prompt=cache_config["prompt"],
-        augmentation="synchronized_horizontal_flip_only_no_random_yaw",
+        augmentation=config["augmentation"],
         reference_vae_dtype="float32",
     )
 
@@ -416,8 +394,6 @@ def main():
 
                     gradient_counts = gradient_report(accelerator.unwrap_model(transformer), vae)
                     smoke_probe = update_probe(params)
-                if accelerator.sync_gradients and args.max_grad_norm is not None:
-                    accelerator.clip_grad_norm_(params, args.max_grad_norm)
                 optimizer.step()
                 if accelerator.sync_gradients and not accelerator.optimizer_step_was_skipped:
                     lr_scheduler.step()

@@ -1,4 +1,4 @@
-"""Runtime assertions used only by the explicit GPU smoke test."""
+"""Verify trainable Panorama parameters, gradients and checkpoint restore."""
 
 import torch
 from peft import get_peft_model_state_dict

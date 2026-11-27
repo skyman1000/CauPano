@@ -129,7 +129,7 @@ def protected_groups(engine, lane_bindings):
                 names.add(key)
                 if host in owners:
                     names.add(owners[host])
-    # A legacy reservation without an owner stays in its original position. Keep its possible host fixed.
+    # Keep unowned reservations and their possible hosts fixed.
     for lane, owner in zip(engine.reservations, lane_bindings):
         if owner is not None:
             continue

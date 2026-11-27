@@ -35,7 +35,7 @@ def prepare(root, image, hfov, scene_id=None, observed=None, seed=3407):
             rgb = value.convert("RGB")
         rgb.save(obs / "input.png")
         atomic.atomic_write(
-            obs / "experiment.json",
+            obs / context.SCENE_CONFIG,
             dict(
                 id=scene_id,
                 hfov=hfov,
@@ -76,7 +76,7 @@ def validate_observed(value):
 
 def observation_config(scene):
     obs = scene / "observation"
-    config = schema.read(obs / "experiment.json")
+    config = context.read_scene_config(obs)
     if config["rgb_sha256"] != schema.sha(obs / "input.png"):
         raise ValueError("The prepared RGB image changed")
     return obs, config
@@ -192,6 +192,7 @@ def complete_world(scene, model=None, trace=None):
     from caupano.state.backend import LocalJSON
     from caupano.state.complete import execute, saved
     from caupano.state.integrity import digest
+    from caupano.state.requests import replay_options
 
     with atomic.run_lock(scene):
         obs, config = observation_config(scene)
@@ -210,18 +211,14 @@ def complete_world(scene, model=None, trace=None):
             raise ValueError("Completion inputs changed. Prepare a new scene directory.")
         result = saved(scene)
         if result is None:
-            answers = None
+            replay = {}
             if trace is not None:
                 record = schema.read(trace)
                 if record["original_evidence"] != binding:
                     raise ValueError("Trace RGB or observations do not match this scene")
-                answers = record["accepted_model_responses"]
-                if not {"V", "F", "C0", "free_plan"} <= answers.keys():
-                    raise ValueError("Replay requires V, F, C0 and the open plan")
+                replay = replay_options(record)
             atomic.atomic_write(marker, recipe)
-            result = execute(
-                scene, LocalJSON(model) if model else None, config["seed"], answers, trace is not None
-            )
+            result = execute(scene, LocalJSON(model) if model else None, config["seed"], **replay)
         return result
 
 

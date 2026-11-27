@@ -22,7 +22,7 @@ class Layout:
     def __init__(self, observed, f, primary, hfov, image_size, visual, topo, *, planning=False):
         plan = dict(primary, sectors={sector: [] for sector in primary["sectors"]})
         room = f
-        f = coverage.legacy_layout_f(room)
+        f = coverage.layout_inputs(room)
         self.fixed, self.calibration = boxes_ops.calibrated_context(observed, f["scale"])
         self.bounds = activity_program.sector_bounds(hfov)
         self.intents = {key: f["directions"][key]["intent"] for key in activity_program.SECTORS}

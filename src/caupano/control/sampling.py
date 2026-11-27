@@ -1,4 +1,4 @@
-"""Explicit precision and reproducible sample / loss RNG policy for oracle v2."""
+"""Reproduce Control sample shuffling and optimizer warmup."""
 
 import torch
 

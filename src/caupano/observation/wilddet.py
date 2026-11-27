@@ -7,6 +7,7 @@ from PIL import Image
 
 import caupano.observation.camera as camera
 import caupano.state.schema as schema
+from caupano.state.context import read_scene_config
 
 
 def infer(model, data, obj, image_size):
@@ -67,7 +68,7 @@ def export(source, records, backend):
 
 
 def run(root, backend, repo, checkpoint):
-    config = schema.read(root / "experiment.json")
+    config = read_scene_config(root)
     source_path = root / backend / "observer2d" / "G_2d.json"
     source = schema.validate_graph(schema.read(source_path))
     out = root / backend / "observer3d"
@@ -116,7 +117,6 @@ def run(root, backend, repo, checkpoint):
         summary = dict(
             status="completed",
             objects=len(records),
-            old_numeric_geometry_reused=False,
             no_overlap_prompt_ids=[r["id"] for r in records if r["prompt_prediction_iou"] == 0],
             observation_geometry_verified=False,
         )

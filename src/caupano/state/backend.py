@@ -59,7 +59,6 @@ class LocalJSON:
                 model=self.model_path,
                 decoder="json",
                 decoding=decoding.DECODING,
-                grammar_applied=False,
                 schema_sha256=integrity.digest(schema),
                 canonical_image_sha256=hashlib.sha256(data).hexdigest(),
             ),

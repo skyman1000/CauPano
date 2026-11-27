@@ -5,10 +5,7 @@ from copy import deepcopy
 import caupano.observation.categories as observation_categories
 import caupano.state.categories as state_categories
 import caupano.state.json_schema as json_schema
-import caupano.state.world_contract as world_contract
-
-KIND = "functional_hierarchical_panorama_v6_6"
-
+from caupano.state import camera_context, cue_schema
 
 SECTORS = state_categories.SECTORS
 
@@ -16,7 +13,7 @@ SECTORS = state_categories.SECTORS
 sector_bounds = state_categories.sector_bounds
 
 
-CATEGORIES = tuple(world_contract.LABEL_TO_ID)
+CATEGORIES = tuple(camera_context.LABEL_TO_ID)
 
 
 ALIASES = {"writing desk": "desk", "framed picture": "picture"}
@@ -129,7 +126,7 @@ def functional(value):
     ):
         if isinstance(row, dict) and row.get("intent") == "open":
             row["intent"] = "passage"
-    world_contract.wire(result, F_SCHEMA)
+    cue_schema.wire(result, F_SCHEMA)
     return result
 
 
@@ -142,7 +139,7 @@ def menu():
 
 
 def content(value, f, prefix="primary"):
-    world_contract.wire(value, state_categories.C_ENVELOPE)
+    cue_schema.wire(value, state_categories.C_ENVELOPE)
     result = dict(sectors={name: [] for name in SECTORS}, visible=[], rejected=[], normalized=[])
     for sector in SECTORS:
         intent = f["directions"][sector]["intent"]
@@ -153,13 +150,13 @@ def content(value, f, prefix="primary"):
         for i, raw in enumerate(rows):
             key = f"{prefix}_{sector}_{i:02}"
             try:
-                world_contract.wire(raw, GROUP)
+                cue_schema.wire(raw, GROUP)
             except ValueError as exc:
                 result["rejected"].append(dict(group=key, reason="bad_group", detail=str(exc)))
                 continue
             anchor = canonical(raw["anchor"])
             if (
-                anchor not in world_contract.LABEL_TO_ID
+                anchor not in camera_context.LABEL_TO_ID
                 or intent == "clear"
                 or (intent == "passage" and anchor not in BOUNDARY)
             ):
@@ -168,7 +165,7 @@ def content(value, f, prefix="primary"):
                         group=key,
                         category=raw["anchor"],
                         reason="unsupported_category"
-                        if anchor not in world_contract.LABEL_TO_ID
+                        if anchor not in camera_context.LABEL_TO_ID
                         else "clear_space_or_passage_core",
                     )
                 )
@@ -176,12 +173,12 @@ def content(value, f, prefix="primary"):
             parts = []
             for part in raw["companions"]:
                 try:
-                    world_contract.wire(part, state_categories.PART)
+                    cue_schema.wire(part, state_categories.PART)
                 except ValueError as exc:
                     result["rejected"].append(dict(group=key, reason="bad_part", detail=str(exc)))
                     continue
                 label = canonical(part["category"])
-                if label not in world_contract.LABEL_TO_ID or (intent == "passage" and label not in BOUNDARY):
+                if label not in camera_context.LABEL_TO_ID or (intent == "passage" and label not in BOUNDARY):
                     result["rejected"].append(
                         dict(group=key, category=part["category"], reason="unsupported_part_or_passage_core")
                     )
@@ -244,13 +241,13 @@ def content(value, f, prefix="primary"):
     rows = value.get("visible_omissions", [])
     for i, item in enumerate(rows if isinstance(rows, list) else []):
         try:
-            world_contract.wire(item, state_categories.VISIBLE)
+            cue_schema.wire(item, state_categories.VISIBLE)
         except ValueError:
             result["rejected"].append(dict(visible=i, reason="invalid_rgb_omission"))
             continue
         category = canonical(item["category"])
         x0, y0, x1, y1 = item["bbox_xyxy_norm"]
-        if category not in world_contract.LABEL_TO_ID or not (x0 < x1 and y0 < y1):
+        if category not in camera_context.LABEL_TO_ID or not (x0 < x1 and y0 < y1):
             result["rejected"].append(
                 dict(visible=i, category=item["category"], reason="unrepresented_or_invalid_rgb_omission")
             )

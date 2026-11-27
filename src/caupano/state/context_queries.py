@@ -6,28 +6,29 @@ import caupano.state.camera_context as camera_context
 import caupano.state.core_program as core_program
 import caupano.state.coverage as coverage
 import caupano.state.program_relations as program_relations
-import caupano.state.provenance as provenance
 import caupano.state.regional_profiles as regional_profiles
-import caupano.state.requests as requests
 import caupano.state.topology as topology
 
 
-def context_for_plan(observed, camera, rgb, backend, calls, seed, answers):
+def context_for_plan(observed, camera, rgb, questions, seed, answers):
     if answers is not None:
-        return provenance.semantic_inputs(observed, camera, rgb, backend, calls, seed, answers)
+        visual = dict(cues=[], rejected=[])
+        if answers["V"] is not None:
+            visual = topology.extract(answers["V"], observed)
+        visual["status"] = "replayed_visual_cues" if answers["V"] is not None else "visual_cues_unavailable"
+        topo = topology.build(visual, camera["hfov"])
+        f, notes = topology.functional(answers["F"], visual, topo)
+        return visual, topo, f, notes, coverage.primary_plan(answers["C0"], f), answers
     hfov = camera["hfov"]
-    ask = requests.ask
     raw_v = None
     try:
-        visual, raw_v = ask(
-            backend,
+        visual, raw_v = questions.ask(
             "local_scoped_visual_evidence",
             topology.PROMPT,
             dict(HFOV=hfov, IMAGE_SIZE=camera["image_size"]),
             topology.SCHEMA,
             lambda raw: topology.extract(raw, observed),
             rgb,
-            calls,
             seed,
         )
         visual["status"] = "read_from_local_rgb"
@@ -43,41 +44,36 @@ def context_for_plan(observed, camera, rgb, backend, calls, seed, answers):
         ACTIVITY_ROLES=list(core_program.ROLES),
         NUM_ESTIMATED_OBSERVED=len(observed["objects"]),
     )
-    (f, notes), raw_f = ask(
-        backend,
+    (f, notes), raw_f = questions.ask(
         "functional_world_program",
         regional_profiles.F_PROMPT,
         packet,
         program_relations.F_SCHEMA,
         lambda raw: topology.functional(raw, visual, topo),
         rgb,
-        calls,
         seed,
     )
     raw = dict(V=raw_v, F=raw_f)
     return visual, topo, f, notes, None, raw
 
 
-def fallback_plan(engine, camera, rgb, backend, calls, seed):
-    program = activity_program
+def fallback_plan(engine, camera, rgb, questions, seed):
     packet = dict(
         B=camera_context.generation_context(camera),
         V=engine.visual,
         T=engine.topo,
         F=engine.room,
-        MOTIFS=program.menu(),
-        ALLOWED_CATEGORIES=list(program.CATEGORIES),
+        MOTIFS=activity_program.menu(),
+        ALLOWED_CATEGORIES=list(activity_program.CATEGORIES),
         ANGULAR_REGIONS_DEG=engine.bounds,
         ANGLE_CONVENTION="0 front, 90 right, 180 rear, 270 left",
     )
-    return requests.ask(
-        backend,
+    return questions.ask(
         "fallback_primary_groups",
         regional_profiles.C_PROMPT,
         packet,
-        program.C_SCHEMA,
+        activity_program.C_SCHEMA,
         lambda raw: coverage.primary_plan(raw, engine.room),
         rgb,
-        calls,
         seed,
     )
