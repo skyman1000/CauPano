@@ -1,0 +1,626 @@
+{
+  "m3d_noprompt": {
+    "methods": [
+      "SpND",
+      "Diffusion360",
+      "PanoDiff",
+      "PanoDiffusion",
+      "HunyuanWorld 1.0",
+      "HunyuanWorld 2.0",
+      "CauPano (Ours)"
+    ],
+    "metrics": [
+      {
+        "name": "FID ↓",
+        "group": "Distribution & Realism",
+        "direction": "down",
+        "decimals": 2,
+        "values": {
+          "SpND": 50.55619542867333,
+          "Diffusion360": 84.17693017412168,
+          "PanoDiff": 76.16184598566554,
+          "PanoDiffusion": 75.16340990018705,
+          "HunyuanWorld 1.0": 43.72860352650756,
+          "HunyuanWorld 2.0": 39.73258821662435,
+          "CauPano (Ours)": 31.80654083178709
+        }
+      },
+      {
+        "name": "KID ↓",
+        "group": "Distribution & Realism",
+        "direction": "down",
+        "decimals": 4,
+        "values": {
+          "SpND": 0.02152349011513044,
+          "Diffusion360": 0.06325715007882193,
+          "PanoDiff": 0.05305708637230211,
+          "PanoDiffusion": 0.05179303915714017,
+          "HunyuanWorld 1.0": 0.01364707142752364,
+          "HunyuanWorld 2.0": 0.01140816019480884,
+          "CauPano (Ours)": 0.004476149560459053
+        }
+      },
+      {
+        "name": "CLIP-FID ↓",
+        "group": "Distribution & Realism",
+        "direction": "down",
+        "decimals": 2,
+        "values": {
+          "SpND": 7.681220528390671,
+          "Diffusion360": 16.81615115301294,
+          "PanoDiff": 17.78589263304794,
+          "PanoDiffusion": 15.38867098241683,
+          "HunyuanWorld 1.0": 9.671465983933935,
+          "HunyuanWorld 2.0": 3.867046333533182,
+          "CauPano (Ours)": 3.108620214107404
+        }
+      },
+      {
+        "name": "Density ↑",
+        "group": "Distribution & Realism",
+        "direction": "up",
+        "decimals": 4,
+        "values": {
+          "SpND": 0.1956663055254604,
+          "Diffusion360": 0.09165763813651137,
+          "PanoDiff": 0.1200433369447454,
+          "PanoDiffusion": 0.1679306608884074,
+          "HunyuanWorld 1.0": 0.3482123510292524,
+          "HunyuanWorld 2.0": 0.4221018418201517,
+          "CauPano (Ours)": 0.5505958829902492
+        }
+      },
+      {
+        "name": "Coverage ↑",
+        "group": "Distribution & Realism",
+        "direction": "up",
+        "decimals": 4,
+        "values": {
+          "SpND": 0.361863488624052,
+          "Diffusion360": 0.1874322860238353,
+          "PanoDiff": 0.2361863488624052,
+          "PanoDiffusion": 0.2838569880823402,
+          "HunyuanWorld 1.0": 0.6489707475622969,
+          "HunyuanWorld 2.0": 0.6912242686890574,
+          "CauPano (Ours)": 0.8580715059588299
+        }
+      },
+      {
+        "name": "FAED ↓",
+        "group": "360° Geometry & Seam",
+        "direction": "down",
+        "decimals": 2,
+        "values": {
+          "SpND": 5.946104478602564,
+          "Diffusion360": 16.14622564826038,
+          "PanoDiff": 25.73260577751837,
+          "PanoDiffusion": 122.6263443948783,
+          "HunyuanWorld 1.0": 9.53568507080464,
+          "HunyuanWorld 2.0": 9.722031226418693,
+          "CauPano (Ours)": 2.761874806045853
+        }
+      },
+      {
+        "name": "OmniFID ↓",
+        "group": "360° Geometry & Seam",
+        "direction": "down",
+        "decimals": 2,
+        "values": {
+          "SpND": 102.993274575743,
+          "Diffusion360": 91.40291274590186,
+          "PanoDiff": 153.612503907006,
+          "PanoDiffusion": 88.64478369172731,
+          "HunyuanWorld 1.0": 60.10686298846969,
+          "HunyuanWorld 2.0": 54.44460664838286,
+          "CauPano (Ours)": 45.34634609496663
+        }
+      },
+      {
+        "name": "FIDpole ↓",
+        "group": "360° Geometry & Seam",
+        "direction": "down",
+        "decimals": 2,
+        "values": {
+          "SpND": 115.5530120409487,
+          "Diffusion360": 89.98548823404553,
+          "PanoDiff": 168.2350506003695,
+          "PanoDiffusion": 86.41556801513786,
+          "HunyuanWorld 1.0": 53.8502384886101,
+          "HunyuanWorld 2.0": 49.57136097524358,
+          "CauPano (Ours)": 39.90875915381048
+        }
+      },
+      {
+        "name": "Local-DISTS ↓",
+        "group": "Fidelity & Cross-View Semantics",
+        "direction": "down",
+        "decimals": 4,
+        "values": {
+          "SpND": 0.1987907406697423,
+          "Diffusion360": 0.222369969020298,
+          "PanoDiff": 0.1875132819554917,
+          "PanoDiffusion": 0.2311080895679098,
+          "HunyuanWorld 1.0": 0.09485464145147916,
+          "HunyuanWorld 2.0": 0.2018879414379661,
+          "CauPano (Ours)": 0.08145270013085941
+        }
+      },
+      {
+        "name": "Cube-LPIPS ↓",
+        "group": "Fidelity & Cross-View Semantics",
+        "direction": "down",
+        "decimals": 4,
+        "values": {
+          "SpND": 0.6522532275821725,
+          "Diffusion360": 0.6848463158921327,
+          "PanoDiff": 0.6503776879278211,
+          "PanoDiffusion": 0.7037848793804301,
+          "HunyuanWorld 1.0": 0.552121023876534,
+          "HunyuanWorld 2.0": 0.6533180784276673,
+          "CauPano (Ours)": 0.521341803783343
+        }
+      },
+      {
+        "name": "Nonfront-LPIPS ↓",
+        "group": "Fidelity & Cross-View Semantics",
+        "direction": "down",
+        "decimals": 4,
+        "values": {
+          "SpND": 0.7327790709965148,
+          "Diffusion360": 0.7645390970832219,
+          "PanoDiff": 0.7324357534798098,
+          "PanoDiffusion": 0.7824931744312542,
+          "HunyuanWorld 1.0": 0.6458941376238319,
+          "HunyuanWorld 2.0": 0.6692824481545523,
+          "CauPano (Ours)": 0.6062994427349366
+        }
+      },
+      {
+        "name": "Nonfront-CLIP-I ↑",
+        "group": "Fidelity & Cross-View Semantics",
+        "direction": "up",
+        "decimals": 4,
+        "values": {
+          "SpND": 0.7808473719160839,
+          "Diffusion360": 0.753010405169019,
+          "PanoDiff": 0.7667206062139178,
+          "PanoDiffusion": 0.7342686658303373,
+          "HunyuanWorld 1.0": 0.8215162130244246,
+          "HunyuanWorld 2.0": 0.8545628431558867,
+          "CauPano (Ours)": 0.8657363155939468
+        }
+      },
+      {
+        "name": "Nonfront-DINOv2 ↑",
+        "group": "Fidelity & Cross-View Semantics",
+        "direction": "up",
+        "decimals": 4,
+        "values": {
+          "SpND": 0.2373470671646914,
+          "Diffusion360": 0.2384585866264302,
+          "PanoDiff": 0.1780587891733195,
+          "PanoDiffusion": 0.1902826562481217,
+          "HunyuanWorld 1.0": 0.3761750272850098,
+          "HunyuanWorld 2.0": 0.4211335504547744,
+          "CauPano (Ours)": 0.4247913959202397
+        }
+      }
+    ]
+  },
+  "m3d_caption": {
+    "methods": [
+      "MVDiffusion",
+      "Diffusion360",
+      "PanoDiff",
+      "SpND",
+      "DiT360",
+      "Gimbal360",
+      "HunyuanWorld 1.0",
+      "HunyuanWorld 2.0",
+      "CauPano (Ours)"
+    ],
+    "metrics": [
+      {
+        "name": "FID ↓",
+        "group": "Distribution & Realism",
+        "direction": "down",
+        "decimals": 2,
+        "values": {
+          "MVDiffusion": 128.1087914652194,
+          "Diffusion360": 58.50108396266242,
+          "PanoDiff": 48.06182315519422,
+          "SpND": 41.54242952935468,
+          "DiT360": 55.60852092655483,
+          "Gimbal360": 35.66065099593595,
+          "HunyuanWorld 1.0": 41.21421700831104,
+          "HunyuanWorld 2.0": 38.39055399979816,
+          "CauPano (Ours)": 32.69523964600967
+        }
+      },
+      {
+        "name": "KID ↓",
+        "group": "Distribution & Realism",
+        "direction": "down",
+        "decimals": 4,
+        "values": {
+          "MVDiffusion": 0.1346220412302266,
+          "Diffusion360": 0.0329632706464231,
+          "PanoDiff": 0.01465841756939223,
+          "SpND": 0.01117556413289389,
+          "DiT360": 0.02807590795020287,
+          "Gimbal360": 0.007939001579288174,
+          "HunyuanWorld 1.0": 0.0114705055310486,
+          "HunyuanWorld 2.0": 0.0093436447871262,
+          "CauPano (Ours)": 0.005860833809376409
+        }
+      },
+      {
+        "name": "CLIP-FID ↓",
+        "group": "Distribution & Realism",
+        "direction": "down",
+        "decimals": 2,
+        "values": {
+          "MVDiffusion": 10.23992263646306,
+          "Diffusion360": 10.36740193625256,
+          "PanoDiff": 9.205147747180732,
+          "SpND": 4.289550884227943,
+          "DiT360": 6.284271741215669,
+          "Gimbal360": 4.736451431104058,
+          "HunyuanWorld 1.0": 7.343608366862867,
+          "HunyuanWorld 2.0": 4.133307313783007,
+          "CauPano (Ours)": 3.01381090547337
+        }
+      },
+      {
+        "name": "Density ↑",
+        "group": "Distribution & Realism",
+        "direction": "up",
+        "decimals": 4,
+        "values": {
+          "MVDiffusion": 0.01885157096424702,
+          "Diffusion360": 0.1581798483206933,
+          "PanoDiff": 0.1956663055254604,
+          "SpND": 0.2881906825568797,
+          "DiT360": 0.2578548212351029,
+          "Gimbal360": 0.4110509209100758,
+          "HunyuanWorld 1.0": 0.3635969664138678,
+          "HunyuanWorld 2.0": 0.3744312026002167,
+          "CauPano (Ours)": 0.5185265438786566
+        }
+      },
+      {
+        "name": "Coverage ↑",
+        "group": "Distribution & Realism",
+        "direction": "up",
+        "decimals": 4,
+        "values": {
+          "MVDiffusion": 0.04008667388949079,
+          "Diffusion360": 0.3304442036836403,
+          "PanoDiff": 0.4452871072589382,
+          "SpND": 0.5590465872156013,
+          "DiT360": 0.4593716143011918,
+          "Gimbal360": 0.771397616468039,
+          "HunyuanWorld 1.0": 0.6814734561213435,
+          "HunyuanWorld 2.0": 0.6706392199349945,
+          "CauPano (Ours)": 0.866738894907909
+        }
+      },
+      {
+        "name": "FAED ↓",
+        "group": "360° Geometry & Seam",
+        "direction": "down",
+        "decimals": 2,
+        "values": {
+          "MVDiffusion": 1605.198814035665,
+          "Diffusion360": 14.36441228981534,
+          "PanoDiff": 21.29003704119583,
+          "SpND": 3.623289223797165,
+          "DiT360": 6.969032234574804,
+          "Gimbal360": 4.510480832729975,
+          "HunyuanWorld 1.0": 8.035810839981096,
+          "HunyuanWorld 2.0": 10.02920130577204,
+          "CauPano (Ours)": 3.226739185563005
+        }
+      },
+      {
+        "name": "OmniFID ↓",
+        "group": "360° Geometry & Seam",
+        "direction": "down",
+        "decimals": 2,
+        "values": {
+          "MVDiffusion": 179.1719750170512,
+          "Diffusion360": 76.25762497846783,
+          "PanoDiff": 100.1186626468289,
+          "SpND": 77.52099288133164,
+          "DiT360": 67.99584147151783,
+          "Gimbal360": 55.4207392672479,
+          "HunyuanWorld 1.0": 56.9712481884367,
+          "HunyuanWorld 2.0": 50.89835555835816,
+          "CauPano (Ours)": 44.38911244808984
+        }
+      },
+      {
+        "name": "FIDpole ↓",
+        "group": "360° Geometry & Seam",
+        "direction": "down",
+        "decimals": 2,
+        "values": {
+          "MVDiffusion": 245.3232599462523,
+          "Diffusion360": 76.09289826746215,
+          "PanoDiff": 106.8548095912216,
+          "SpND": 80.76315619538349,
+          "DiT360": 64.3663409304333,
+          "Gimbal360": 51.68249648565973,
+          "HunyuanWorld 1.0": 51.45961495380323,
+          "HunyuanWorld 2.0": 45.44104573909857,
+          "CauPano (Ours)": 38.48385008617106
+        }
+      },
+      {
+        "name": "Local-DISTS ↓",
+        "group": "Fidelity & Cross-View Semantics",
+        "direction": "down",
+        "decimals": 4,
+        "values": {
+          "MVDiffusion": 0.09592754171832282,
+          "Diffusion360": 0.2255195454812385,
+          "PanoDiff": 0.1898348000816767,
+          "SpND": 0.1953040361404419,
+          "DiT360": 0.1895430354100782,
+          "Gimbal360": 0.146728696569978,
+          "HunyuanWorld 1.0": 0.0947363050503178,
+          "HunyuanWorld 2.0": 0.2119444364586992,
+          "CauPano (Ours)": 0.08180193452897078
+        }
+      },
+      {
+        "name": "Cube-LPIPS ↓",
+        "group": "Fidelity & Cross-View Semantics",
+        "direction": "down",
+        "decimals": 4,
+        "values": {
+          "MVDiffusion": 0.637838158302437,
+          "Diffusion360": 0.6673973162102544,
+          "PanoDiff": 0.6422512610764141,
+          "SpND": 0.6376633273942801,
+          "DiT360": 0.6233567326410706,
+          "Gimbal360": 0.5626464724895884,
+          "HunyuanWorld 1.0": 0.5437038560522705,
+          "HunyuanWorld 2.0": 0.6562613267646602,
+          "CauPano (Ours)": 0.5178341908274778
+        }
+      },
+      {
+        "name": "Nonfront-LPIPS ↓",
+        "group": "Fidelity & Cross-View Semantics",
+        "direction": "down",
+        "decimals": 4,
+        "values": {
+          "MVDiffusion": 0.7427257582658291,
+          "Diffusion360": 0.740628559304601,
+          "PanoDiff": 0.7219155244069135,
+          "SpND": 0.7154404538488853,
+          "DiT360": 0.7040049600833673,
+          "Gimbal360": 0.607602397658391,
+          "HunyuanWorld 1.0": 0.6358546469187039,
+          "HunyuanWorld 2.0": 0.6696248832771218,
+          "CauPano (Ours)": 0.6017961283586718
+        }
+      },
+      {
+        "name": "Nonfront-CLIP-I ↑",
+        "group": "Fidelity & Cross-View Semantics",
+        "direction": "up",
+        "decimals": 4,
+        "values": {
+          "MVDiffusion": 0.8259932917995804,
+          "Diffusion360": 0.805171937170163,
+          "PanoDiff": 0.8117519940611859,
+          "SpND": 0.8165723636245934,
+          "DiT360": 0.8365487696548454,
+          "Gimbal360": 0.8635217954252291,
+          "HunyuanWorld 1.0": 0.8404390554903388,
+          "HunyuanWorld 2.0": 0.8617489212641608,
+          "CauPano (Ours)": 0.8754776324895196
+        }
+      },
+      {
+        "name": "Nonfront-DINOv2 ↑",
+        "group": "Fidelity & Cross-View Semantics",
+        "direction": "up",
+        "decimals": 4,
+        "values": {
+          "MVDiffusion": 0.3811788471216536,
+          "Diffusion360": 0.3329152129082116,
+          "PanoDiff": 0.2753037659696917,
+          "SpND": 0.3018471153405896,
+          "DiT360": 0.3659443578529001,
+          "Gimbal360": 0.4574594948641639,
+          "HunyuanWorld 1.0": 0.4265784704154393,
+          "HunyuanWorld 2.0": 0.4624446945508044,
+          "CauPano (Ours)": 0.4671830690517234
+        }
+      }
+    ]
+  },
+  "s3d": {
+    "methods": [
+      "SpND",
+      "Diffusion360",
+      "PanoDiff",
+      "PanoDiffusion",
+      "CauPano (Ours)"
+    ],
+    "metrics": [
+      {
+        "name": "FID ↓",
+        "group": "Distribution & Realism",
+        "direction": "down",
+        "decimals": 2,
+        "values": {
+          "SpND": 64.91702574830708,
+          "Diffusion360": 58.444859588239495,
+          "PanoDiff": 112.64004273160566,
+          "PanoDiffusion": 31.837156569035926,
+          "CauPano (Ours)": 35.06793406264137
+        }
+      },
+      {
+        "name": "KID ↓",
+        "group": "Distribution & Realism",
+        "direction": "down",
+        "decimals": 4,
+        "values": {
+          "SpND": 0.05262926437005655,
+          "Diffusion360": 0.041241891438025924,
+          "PanoDiff": 0.121138230166693,
+          "PanoDiffusion": 0.010587676629602694,
+          "CauPano (Ours)": 0.01904302640867961
+        }
+      },
+      {
+        "name": "CLIP-FID ↓",
+        "group": "Distribution & Realism",
+        "direction": "down",
+        "decimals": 2,
+        "values": {
+          "SpND": 21.299305779570478,
+          "Diffusion360": 11.602672528465348,
+          "PanoDiff": 31.492388213155934,
+          "PanoDiffusion": 8.274574154565748,
+          "CauPano (Ours)": 10.041627900168628
+        }
+      },
+      {
+        "name": "Density ↑",
+        "group": "Distribution & Realism",
+        "direction": "up",
+        "decimals": 4,
+        "values": {
+          "SpND": 0.08061911170928668,
+          "Diffusion360": 0.14966352624495288,
+          "PanoDiff": 0.06352624495289368,
+          "PanoDiffusion": 0.4417227456258412,
+          "CauPano (Ours)": 0.4582772543741588
+        }
+      },
+      {
+        "name": "Coverage ↑",
+        "group": "Distribution & Realism",
+        "direction": "up",
+        "decimals": 4,
+        "values": {
+          "SpND": 0.1648721399730821,
+          "Diffusion360": 0.2833109017496635,
+          "PanoDiff": 0.06729475100942127,
+          "PanoDiffusion": 0.6742934051144011,
+          "CauPano (Ours)": 0.6648721399730821
+        }
+      },
+      {
+        "name": "FAED ↓",
+        "group": "360° Geometry & Seam",
+        "direction": "down",
+        "decimals": 2,
+        "values": {
+          "SpND": 40.05419903635929,
+          "Diffusion360": 17.084264194385753,
+          "PanoDiff": 96.80298739898555,
+          "PanoDiffusion": 165.1222928510249,
+          "CauPano (Ours)": 20.780028548348213
+        }
+      },
+      {
+        "name": "OmniFID ↓",
+        "group": "360° Geometry & Seam",
+        "direction": "down",
+        "decimals": 2,
+        "values": {
+          "SpND": 103.93451571880611,
+          "Diffusion360": 73.02244430112249,
+          "PanoDiff": 174.3449154004375,
+          "PanoDiffusion": 49.63209389479558,
+          "CauPano (Ours)": 44.16876485214615
+        }
+      },
+      {
+        "name": "FIDpole ↓",
+        "group": "360° Geometry & Seam",
+        "direction": "down",
+        "decimals": 2,
+        "values": {
+          "SpND": 117.86029599866708,
+          "Diffusion360": 70.76233105544009,
+          "PanoDiff": 194.71778499481047,
+          "PanoDiffusion": 49.491065014053504,
+          "CauPano (Ours)": 41.53809909680996
+        }
+      },
+      {
+        "name": "Local-DISTS ↓",
+        "group": "Fidelity & Cross-View Semantics",
+        "direction": "down",
+        "decimals": 4,
+        "values": {
+          "SpND": 0.15839772854968004,
+          "Diffusion360": 0.15969656261428689,
+          "PanoDiff": 0.11852681817308891,
+          "PanoDiffusion": 0.16990404346428842,
+          "CauPano (Ours)": 0.07139397012433325
+        }
+      },
+      {
+        "name": "Cube-LPIPS ↓",
+        "group": "Fidelity & Cross-View Semantics",
+        "direction": "down",
+        "decimals": 4,
+        "values": {
+          "SpND": 0.6326346161113882,
+          "Diffusion360": 0.610623769749726,
+          "PanoDiff": 0.6553020685139881,
+          "PanoDiffusion": 0.6218251877114638,
+          "CauPano (Ours)": 0.5207759953624564
+        }
+      },
+      {
+        "name": "Nonfront-LPIPS ↓",
+        "group": "Fidelity & Cross-View Semantics",
+        "direction": "down",
+        "decimals": 4,
+        "values": {
+          "SpND": 0.7310688401014616,
+          "Diffusion360": 0.6979464724576564,
+          "PanoDiff": 0.7619477032732674,
+          "PanoDiffusion": 0.7006279234630263,
+          "CauPano (Ours)": 0.60479508299546
+        }
+      },
+      {
+        "name": "Nonfront-CLIP-I ↑",
+        "group": "Fidelity & Cross-View Semantics",
+        "direction": "up",
+        "decimals": 4,
+        "values": {
+          "SpND": 0.7390839834553397,
+          "Diffusion360": 0.7882469312499703,
+          "PanoDiff": 0.7369623157730976,
+          "PanoDiffusion": 0.7862392750595011,
+          "CauPano (Ours)": 0.8188588737960137
+        }
+      },
+      {
+        "name": "Nonfront-DINOv2 ↑",
+        "group": "Fidelity & Cross-View Semantics",
+        "direction": "up",
+        "decimals": 4,
+        "values": {
+          "SpND": 0.2283998104886267,
+          "Diffusion360": 0.2810122266075645,
+          "PanoDiff": 0.15412467847903327,
+          "PanoDiffusion": 0.294644223700472,
+          "CauPano (Ours)": 0.34037516367925047
+        }
+      }
+    ]
+  }
+}

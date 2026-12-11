@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CauPano: Causal Reasoning for Single-View 360° Panorama Generation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Quiet Top-Right Language Switch -->
+  <div class="lang-corner">
+    <button class="lang-link" data-lang="en" aria-pressed="true" type="button">EN</button>
+    <span>/</span>
+    <button class="lang-link" data-lang="zh" aria-pressed="false" type="button">中文</button>
+  </div>
+
+  <!-- Paper Header (Replace placeholders with final authors / affiliations / links) -->
+  <header class="paper-header">
+    <div class="wrap">
+      <h1 class="paper-title" data-i18n="paper_title">
+        CauPano: Causal Reasoning for Single-View 360° Panorama Generation
+      </h1>
+      <div class="authors">
+        <span>Author One<sup>1</sup></span>
+        <span>Author Two<sup>1</sup></span>
+        <span>Author Three<sup>2</sup></span>
+        <span>Author Four<sup>1,†</sup></span>
+      </div>
+      <div class="affiliations" data-i18n="affiliations">
+        ¹Institution One &nbsp;&middot;&nbsp; ²Institution Two &nbsp;&middot;&nbsp; †Corresponding Author
+      </div>
+      <div class="paper-links">
+        <a class="pill-link" href="#paper" onclick="return false;" title="Replace with Paper PDF URL">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span data-i18n="btn_paper">Paper</span>
+        </a>
+        <a class="pill-link" href="#arxiv" onclick="return false;" title="Replace with arXiv URL">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>arXiv</span>
+        </a>
+        <a class="pill-link" href="#code" onclick="return false;" title="Replace with GitHub Code URL">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          <span data-i18n="btn_code">Code</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. Hero Interactive 360° Showcase (Input + Live 360° Map + Unobstructed 360° Stage) -->
+  <section class="section" style="padding-top: 6px;">
+    <div class="wrap-wide" style="max-width: 1080px;">
+      <div class="stage-grid">
+        <div class="side-rail">
+          <div class="rail-card">
+            <button class="rail-input-btn" id="hero-input-btn" type="button" title="Click to enlarge">
+              <img id="hero-input-img" src="" alt="Input perspective">
+            </button>
+            <div class="rail-label">
+              <strong data-i18n="hero_input_lbl">Input View</strong>
+              <span>90° FOV</span>
+            </div>
+          </div>
+
+          <div class="rail-card">
+            <div class="erp-minimap" id="hero-minimap">
+              <img id="hero-minimap-img" src="" alt="Full 360 panorama overview">
+              <div class="minimap-box-wrap" id="hero-minimap-boxes"></div>
+            </div>
+            <div class="rail-label">
+              <strong data-i18n="hero_erp_lbl">360° Map</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="pano-frame" id="hero-frame">
+          <canvas id="hero-canvas" aria-label="Interactive 360 panorama"></canvas>
+          <span class="badge-360" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.8"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+            360°
+          </span>
+          <span class="corner-hint" id="hero-hint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9l-3 3 3 3"/><path d="M19 9l3 3-3 3"/><path d="M2 12h20"/></svg>
+            <span data-i18n="hero_hint">Drag to look around</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="thumb-row" id="hero-thumbs" role="tablist" aria-label="Featured scenes"></div>
+      <p class="figure-caption" data-i18n="hero_caption">
+        Single-view 360° panorama generation without external text prompts.
+      </p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive 360° Comparison (With Input + Dual Synced 360° Maps + Caption Display) -->
+  <section class="section" id="interactive-compare">
+    <div class="wrap-wide" style="max-width: 1080px;">
+      <h2 class="section-title" data-i18n="cmp_title">Interactive 360° Comparison</h2>
+      <div class="text-tabs" id="cmp-tabs" role="tablist">
+        <button class="text-tab" role="tab" data-ds="m3d_noprompt" aria-selected="true" type="button" data-i18n="tab_m3d_noprompt">Matterport3D (No Prompt)</button>
+        <button class="text-tab" role="tab" data-ds="m3d_caption" aria-selected="false" type="button" data-i18n="tab_m3d_caption">Matterport3D (With Caption)</button>
+        <button class="text-tab" role="tab" data-ds="s3d" aria-selected="false" type="button">Structured3D</button>
+      </div>
+
+      <div class="sub-bar" style="justify-content: center; margin-bottom: 14px;">
+        <div class="inline-choices" id="cmp-baselines"></div>
+      </div>
+
+      <div class="stage-grid">
+        <div class="side-rail">
+          <div class="rail-input-compact">
+            <button class="rail-input-thumb" id="cmp-input-btn" type="button">
+              <img id="cmp-input-img" src="" alt="Input view">
+            </button>
+            <div class="rail-input-meta">
+              <strong data-i18n="hero_input_lbl">Input View</strong>
+              <span>90° FOV</span>
+            </div>
+          </div>
+
+          <div class="rail-card">
+            <div class="erp-minimap" id="cmp-map-ours">
+              <img id="cmp-map-ours-img" src="" alt="CauPano 360 overview">
+              <div class="minimap-box-wrap" id="cmp-map-ours-boxes"></div>
+            </div>
+            <div class="rail-label">
+              <strong>CauPano (Ours)</strong>
+            </div>
+          </div>
+
+          <div class="rail-card">
+            <div class="erp-minimap" id="cmp-map-base">
+              <img id="cmp-map-base-img" src="" alt="Baseline 360 overview">
+              <div class="minimap-box-wrap" id="cmp-map-base-boxes"></div>
+            </div>
+            <div class="rail-label">
+              <strong id="cmp-map-base-label">Baseline</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="pano-frame" id="cmp-frame">
+          <canvas id="cmp-canvas" aria-label="Interactive 360 comparison"></canvas>
+          <div class="wipe-line" id="cmp-wipe">
+            <div class="wipe-knob" aria-hidden="true">⇄</div>
+          </div>
+          <span class="corner-label left">CauPano (Ours)</span>
+          <span class="corner-label right" id="cmp-right-label">Baseline</span>
+        </div>
+      </div>
+
+      <!-- Prompt Line (Displayed cleanly for Matterport3D With Caption) -->
+      <p class="prompt-bar" id="cmp-prompt-bar" hidden></p>
+
+      <div class="thumb-row" id="cmp-thumbs"></div>
+    </div>
+  </section>
+
+  <!-- 3. Visual Comparisons (Static Multi-Scene Panorama Matrix) -->
+  <section class="section" id="qualitative">
+    <div class="wrap-wide" style="max-width: 1080px;">
+      <h2 class="section-title" data-i18n="qual_title">Visual Comparisons</h2>
+      <div class="text-tabs" id="qual-tabs" role="tablist">
+        <button class="text-tab" role="tab" data-ds="m3d_noprompt" aria-selected="true" type="button" data-i18n="tab_m3d_noprompt">Matterport3D (No Prompt)</button>
+        <button class="text-tab" role="tab" data-ds="m3d_caption" aria-selected="false" type="button" data-i18n="tab_m3d_caption">Matterport3D (With Caption)</button>
+        <button class="text-tab" role="tab" data-ds="s3d" aria-selected="false" type="button">Structured3D</button>
+      </div>
+
+      <div class="paper-figure" id="static-matrix"></div>
+      <div class="more-wrap">
+        <button class="more-link" id="matrix-more-btn" type="button"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Quantitative Results (Classic Flat LaTeX Booktabs Table) -->
+  <section class="section" id="quantitative">
+    <div class="wrap-wide">
+      <h2 class="section-title" data-i18n="quant_title">Quantitative Results</h2>
+      <div class="text-tabs" id="quant-tabs" role="tablist">
+        <button class="text-tab" role="tab" data-tab="m3d_noprompt" aria-selected="true" type="button" data-i18n="tab_m3d_noprompt">Matterport3D (No Prompt)</button>
+        <button class="text-tab" role="tab" data-tab="m3d_caption" aria-selected="false" type="button" data-i18n="tab_m3d_caption">Matterport3D (With Caption)</button>
+        <button class="text-tab" role="tab" data-tab="s3d" aria-selected="false" type="button">Structured3D</button>
+      </div>
+      <div class="booktabs-wrap">
+        <table class="booktabs" id="quant-table"></table>
+      </div>
+      <p class="figure-caption" data-i18n="quant_note">
+        Best results are in bold; second best are underlined. Cov.: Coverage, L-DISTS: Local-DISTS, C-LPIPS: Cube-LPIPS, NF-: Nonfront-.
+      </p>
+    </div>
+  </section>
+
+  <!-- 5. BibTeX -->
+  <section class="section" id="bibtex">
+    <div class="wrap" style="max-width: 840px;">
+      <h2 class="section-title">BibTeX</h2>
+      <div class="bibtex-wrap">
+        <button class="copy-link" id="copy-btn" type="button" data-i18n="btn_copy">Copy</button>
+        <pre id="bibtex-text">@inproceedings{caupano2026,
+  title     = {CauPano: Causal Reasoning for Single-View 360° Panorama Generation},
+  author    = {Author One and Author Two and Author Three and Author Four},
+  booktitle = {Proceedings of the Conference},
+  year      = {2026}
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">CauPano Project Page</div>
+  </footer>
+
+  <!-- Lightbox -->
+  <dialog class="lightbox" id="lightbox">
+    <div class="lb-box">
+      <div class="lb-head">
+        <strong id="lb-title"></strong>
+        <div class="lb-actions">
+          <button class="choice-link" id="lb-close" type="button" data-i18n="lb_close">Close</button>
+        </div>
+      </div>
+      <div class="lb-body">
+        <img id="lb-img" src="" alt="">
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

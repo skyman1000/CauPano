@@ -1,0 +1,1617 @@
+{
+  "hero": [
+    {
+      "id": "8194nk5LbLH_c07d4ae8330542a09cf8f8dddb9728ce",
+      "input": "assets/m3d/3a2a00a850_input.webp",
+      "erp": "assets/m3d/3a2a00a850_ours_fixed_erp.webp",
+      "thumb": "assets/m3d/3a2a00a850_ours_fixed_thumb.webp"
+    },
+    {
+      "id": "EU6Fwq7SyZv_634e780736944f878996b40c6cb4fdad",
+      "input": "assets/m3d/6d14c0cd3d_input.webp",
+      "erp": "assets/m3d/6d14c0cd3d_ours_fixed_erp.webp",
+      "thumb": "assets/m3d/6d14c0cd3d_ours_fixed_thumb.webp"
+    },
+    {
+      "id": "2azQ1b91cZZ_8c913cf4718c4a0991fafeb6528417e8",
+      "input": "assets/m3d/3347140b46_input.webp",
+      "erp": "assets/m3d/3347140b46_ours_fixed_erp.webp",
+      "thumb": "assets/m3d/3347140b46_ours_fixed_thumb.webp"
+    },
+    {
+      "id": "QUCTc6BB5sX_652f7a14dd5a4b4381a0316030bd0dde",
+      "input": "assets/m3d/bfdf42e014_input.webp",
+      "erp": "assets/m3d/bfdf42e014_ours_fixed_erp.webp",
+      "thumb": "assets/m3d/bfdf42e014_ours_fixed_thumb.webp"
+    },
+    {
+      "id": "QUCTc6BB5sX_e1794683d4ae4a9993e7c540c03216ca",
+      "input": "assets/m3d/4b642f01ed_input.webp",
+      "erp": "assets/m3d/4b642f01ed_ours_fixed_erp.webp",
+      "thumb": "assets/m3d/4b642f01ed_ours_fixed_thumb.webp"
+    },
+    {
+      "id": "oLBMNvg9in8_bd12a6ea5ecc4f8e80551398b53d29b3",
+      "input": "assets/m3d/fd1f902c8e_input.webp",
+      "erp": "assets/m3d/fd1f902c8e_ours_fixed_erp.webp",
+      "thumb": "assets/m3d/fd1f902c8e_ours_fixed_thumb.webp"
+    }
+  ],
+  "datasets": {
+    "m3d_noprompt": {
+      "label": "Matterport3D (No Prompt)",
+      "methods": [
+        {
+          "key": "spnd",
+          "label": "SpND",
+          "short": "SpND",
+          "is_ours": false
+        },
+        {
+          "key": "diffusion360",
+          "label": "Diffusion360",
+          "short": "Diffusion360",
+          "is_ours": false
+        },
+        {
+          "key": "panodiff",
+          "label": "PanoDiff",
+          "short": "PanoDiff",
+          "is_ours": false
+        },
+        {
+          "key": "panodiffusion",
+          "label": "PanoDiffusion",
+          "short": "PanoDiffusion",
+          "is_ours": false
+        },
+        {
+          "key": "hunyuan1",
+          "label": "HunyuanWorld 1.0",
+          "short": "HY-World 1.0",
+          "is_ours": false
+        },
+        {
+          "key": "hunyuan2",
+          "label": "HunyuanWorld 2.0",
+          "short": "HY-World 2.0",
+          "is_ours": false
+        },
+        {
+          "key": "ours",
+          "label": "CauPano (Ours)",
+          "short": "Ours",
+          "is_ours": true
+        }
+      ],
+      "matrix_scenes": [
+        {
+          "id": "EU6Fwq7SyZv_634e780736944f878996b40c6cb4fdad",
+          "caption": "",
+          "input": "assets/m3d/6d14c0cd3d_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/m3d/6d14c0cd3d_spnd_fixed_erp.webp",
+              "thumb": "assets/m3d/6d14c0cd3d_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/m3d/6d14c0cd3d_diffusion360_erp.webp",
+              "thumb": "assets/m3d/6d14c0cd3d_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/m3d/6d14c0cd3d_panodiff_fixed_erp.webp",
+              "thumb": "assets/m3d/6d14c0cd3d_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/m3d/6d14c0cd3d_panodiffusion_erp.webp",
+              "thumb": "assets/m3d/6d14c0cd3d_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/m3d/6d14c0cd3d_hunyuan1_erp.webp",
+              "thumb": "assets/m3d/6d14c0cd3d_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/m3d/6d14c0cd3d_hunyuan2_erp.webp",
+              "thumb": "assets/m3d/6d14c0cd3d_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/m3d/6d14c0cd3d_ours_fixed_erp.webp",
+              "thumb": "assets/m3d/6d14c0cd3d_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "QUCTc6BB5sX_e1794683d4ae4a9993e7c540c03216ca",
+          "caption": "",
+          "input": "assets/m3d/4b642f01ed_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/m3d/4b642f01ed_spnd_fixed_erp.webp",
+              "thumb": "assets/m3d/4b642f01ed_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/m3d/4b642f01ed_diffusion360_erp.webp",
+              "thumb": "assets/m3d/4b642f01ed_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/m3d/4b642f01ed_panodiff_fixed_erp.webp",
+              "thumb": "assets/m3d/4b642f01ed_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/m3d/4b642f01ed_panodiffusion_erp.webp",
+              "thumb": "assets/m3d/4b642f01ed_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/m3d/4b642f01ed_hunyuan1_erp.webp",
+              "thumb": "assets/m3d/4b642f01ed_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/m3d/4b642f01ed_hunyuan2_erp.webp",
+              "thumb": "assets/m3d/4b642f01ed_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/m3d/4b642f01ed_ours_fixed_erp.webp",
+              "thumb": "assets/m3d/4b642f01ed_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "QUCTc6BB5sX_652f7a14dd5a4b4381a0316030bd0dde",
+          "caption": "",
+          "input": "assets/m3d/bfdf42e014_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/m3d/bfdf42e014_spnd_fixed_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/m3d/bfdf42e014_diffusion360_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/m3d/bfdf42e014_panodiff_fixed_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/m3d/bfdf42e014_panodiffusion_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/m3d/bfdf42e014_hunyuan1_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/m3d/bfdf42e014_hunyuan2_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/m3d/bfdf42e014_ours_fixed_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "TbHJrupSAjP_652f16c963b442178288cefb6da6b922",
+          "caption": "",
+          "input": "assets/m3d/5eff73b5e9_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/m3d/5eff73b5e9_spnd_fixed_erp.webp",
+              "thumb": "assets/m3d/5eff73b5e9_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/m3d/5eff73b5e9_diffusion360_erp.webp",
+              "thumb": "assets/m3d/5eff73b5e9_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/m3d/5eff73b5e9_panodiff_fixed_erp.webp",
+              "thumb": "assets/m3d/5eff73b5e9_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/m3d/5eff73b5e9_panodiffusion_erp.webp",
+              "thumb": "assets/m3d/5eff73b5e9_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/m3d/5eff73b5e9_hunyuan1_erp.webp",
+              "thumb": "assets/m3d/5eff73b5e9_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/m3d/5eff73b5e9_hunyuan2_erp.webp",
+              "thumb": "assets/m3d/5eff73b5e9_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/m3d/5eff73b5e9_ours_fixed_erp.webp",
+              "thumb": "assets/m3d/5eff73b5e9_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "2azQ1b91cZZ_8c913cf4718c4a0991fafeb6528417e8",
+          "caption": "",
+          "input": "assets/m3d/3347140b46_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/m3d/3347140b46_spnd_fixed_erp.webp",
+              "thumb": "assets/m3d/3347140b46_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/m3d/3347140b46_diffusion360_erp.webp",
+              "thumb": "assets/m3d/3347140b46_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/m3d/3347140b46_panodiff_fixed_erp.webp",
+              "thumb": "assets/m3d/3347140b46_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/m3d/3347140b46_panodiffusion_erp.webp",
+              "thumb": "assets/m3d/3347140b46_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/m3d/3347140b46_hunyuan1_erp.webp",
+              "thumb": "assets/m3d/3347140b46_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/m3d/3347140b46_hunyuan2_erp.webp",
+              "thumb": "assets/m3d/3347140b46_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/m3d/3347140b46_ours_fixed_erp.webp",
+              "thumb": "assets/m3d/3347140b46_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "2azQ1b91cZZ_2ea9ef57798c47809efcecd553f183f2",
+          "caption": "",
+          "input": "assets/m3d/adfda6694b_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/m3d/adfda6694b_spnd_fixed_erp.webp",
+              "thumb": "assets/m3d/adfda6694b_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/m3d/adfda6694b_diffusion360_erp.webp",
+              "thumb": "assets/m3d/adfda6694b_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/m3d/adfda6694b_panodiff_fixed_erp.webp",
+              "thumb": "assets/m3d/adfda6694b_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/m3d/adfda6694b_panodiffusion_erp.webp",
+              "thumb": "assets/m3d/adfda6694b_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/m3d/adfda6694b_hunyuan1_erp.webp",
+              "thumb": "assets/m3d/adfda6694b_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/m3d/adfda6694b_hunyuan2_erp.webp",
+              "thumb": "assets/m3d/adfda6694b_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/m3d/adfda6694b_ours_fixed_erp.webp",
+              "thumb": "assets/m3d/adfda6694b_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "TbHJrupSAjP_636f342993354af99714f2f5881138c1",
+          "caption": "",
+          "input": "assets/m3d/5822c02da0_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/m3d/5822c02da0_spnd_fixed_erp.webp",
+              "thumb": "assets/m3d/5822c02da0_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/m3d/5822c02da0_diffusion360_erp.webp",
+              "thumb": "assets/m3d/5822c02da0_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/m3d/5822c02da0_panodiff_fixed_erp.webp",
+              "thumb": "assets/m3d/5822c02da0_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/m3d/5822c02da0_panodiffusion_erp.webp",
+              "thumb": "assets/m3d/5822c02da0_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/m3d/5822c02da0_hunyuan1_erp.webp",
+              "thumb": "assets/m3d/5822c02da0_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/m3d/5822c02da0_hunyuan2_erp.webp",
+              "thumb": "assets/m3d/5822c02da0_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/m3d/5822c02da0_ours_fixed_erp.webp",
+              "thumb": "assets/m3d/5822c02da0_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "TbHJrupSAjP_cc1308efa8a040178c1748d13488e9c4",
+          "caption": "",
+          "input": "assets/m3d/581dbb2f86_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/m3d/581dbb2f86_spnd_fixed_erp.webp",
+              "thumb": "assets/m3d/581dbb2f86_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/m3d/581dbb2f86_diffusion360_erp.webp",
+              "thumb": "assets/m3d/581dbb2f86_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/m3d/581dbb2f86_panodiff_fixed_erp.webp",
+              "thumb": "assets/m3d/581dbb2f86_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/m3d/581dbb2f86_panodiffusion_erp.webp",
+              "thumb": "assets/m3d/581dbb2f86_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/m3d/581dbb2f86_hunyuan1_erp.webp",
+              "thumb": "assets/m3d/581dbb2f86_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/m3d/581dbb2f86_hunyuan2_erp.webp",
+              "thumb": "assets/m3d/581dbb2f86_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/m3d/581dbb2f86_ours_fixed_erp.webp",
+              "thumb": "assets/m3d/581dbb2f86_ours_fixed_thumb.webp"
+            }
+          }
+        }
+      ],
+      "compare_scenes": [
+        {
+          "id": "EU6Fwq7SyZv_634e780736944f878996b40c6cb4fdad",
+          "caption": "",
+          "input": "assets/m3d/6d14c0cd3d_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/m3d/6d14c0cd3d_spnd_fixed_erp.webp",
+              "thumb": "assets/m3d/6d14c0cd3d_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/m3d/6d14c0cd3d_diffusion360_erp.webp",
+              "thumb": "assets/m3d/6d14c0cd3d_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/m3d/6d14c0cd3d_panodiff_fixed_erp.webp",
+              "thumb": "assets/m3d/6d14c0cd3d_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/m3d/6d14c0cd3d_panodiffusion_erp.webp",
+              "thumb": "assets/m3d/6d14c0cd3d_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/m3d/6d14c0cd3d_hunyuan1_erp.webp",
+              "thumb": "assets/m3d/6d14c0cd3d_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/m3d/6d14c0cd3d_hunyuan2_erp.webp",
+              "thumb": "assets/m3d/6d14c0cd3d_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/m3d/6d14c0cd3d_ours_fixed_erp.webp",
+              "thumb": "assets/m3d/6d14c0cd3d_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "QUCTc6BB5sX_652f7a14dd5a4b4381a0316030bd0dde",
+          "caption": "",
+          "input": "assets/m3d/bfdf42e014_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/m3d/bfdf42e014_spnd_fixed_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/m3d/bfdf42e014_diffusion360_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/m3d/bfdf42e014_panodiff_fixed_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/m3d/bfdf42e014_panodiffusion_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/m3d/bfdf42e014_hunyuan1_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/m3d/bfdf42e014_hunyuan2_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/m3d/bfdf42e014_ours_fixed_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "2azQ1b91cZZ_8c913cf4718c4a0991fafeb6528417e8",
+          "caption": "",
+          "input": "assets/m3d/3347140b46_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/m3d/3347140b46_spnd_fixed_erp.webp",
+              "thumb": "assets/m3d/3347140b46_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/m3d/3347140b46_diffusion360_erp.webp",
+              "thumb": "assets/m3d/3347140b46_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/m3d/3347140b46_panodiff_fixed_erp.webp",
+              "thumb": "assets/m3d/3347140b46_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/m3d/3347140b46_panodiffusion_erp.webp",
+              "thumb": "assets/m3d/3347140b46_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/m3d/3347140b46_hunyuan1_erp.webp",
+              "thumb": "assets/m3d/3347140b46_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/m3d/3347140b46_hunyuan2_erp.webp",
+              "thumb": "assets/m3d/3347140b46_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/m3d/3347140b46_ours_fixed_erp.webp",
+              "thumb": "assets/m3d/3347140b46_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "QUCTc6BB5sX_e1794683d4ae4a9993e7c540c03216ca",
+          "caption": "",
+          "input": "assets/m3d/4b642f01ed_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/m3d/4b642f01ed_spnd_fixed_erp.webp",
+              "thumb": "assets/m3d/4b642f01ed_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/m3d/4b642f01ed_diffusion360_erp.webp",
+              "thumb": "assets/m3d/4b642f01ed_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/m3d/4b642f01ed_panodiff_fixed_erp.webp",
+              "thumb": "assets/m3d/4b642f01ed_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/m3d/4b642f01ed_panodiffusion_erp.webp",
+              "thumb": "assets/m3d/4b642f01ed_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/m3d/4b642f01ed_hunyuan1_erp.webp",
+              "thumb": "assets/m3d/4b642f01ed_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/m3d/4b642f01ed_hunyuan2_erp.webp",
+              "thumb": "assets/m3d/4b642f01ed_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/m3d/4b642f01ed_ours_fixed_erp.webp",
+              "thumb": "assets/m3d/4b642f01ed_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "oLBMNvg9in8_bd12a6ea5ecc4f8e80551398b53d29b3",
+          "caption": "",
+          "input": "assets/m3d/fd1f902c8e_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/m3d/fd1f902c8e_spnd_fixed_erp.webp",
+              "thumb": "assets/m3d/fd1f902c8e_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/m3d/fd1f902c8e_diffusion360_erp.webp",
+              "thumb": "assets/m3d/fd1f902c8e_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/m3d/fd1f902c8e_panodiff_fixed_erp.webp",
+              "thumb": "assets/m3d/fd1f902c8e_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/m3d/fd1f902c8e_panodiffusion_erp.webp",
+              "thumb": "assets/m3d/fd1f902c8e_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/m3d/fd1f902c8e_hunyuan1_erp.webp",
+              "thumb": "assets/m3d/fd1f902c8e_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/m3d/fd1f902c8e_hunyuan2_erp.webp",
+              "thumb": "assets/m3d/fd1f902c8e_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/m3d/fd1f902c8e_ours_fixed_erp.webp",
+              "thumb": "assets/m3d/fd1f902c8e_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "TbHJrupSAjP_636f342993354af99714f2f5881138c1",
+          "caption": "",
+          "input": "assets/m3d/5822c02da0_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/m3d/5822c02da0_spnd_fixed_erp.webp",
+              "thumb": "assets/m3d/5822c02da0_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/m3d/5822c02da0_diffusion360_erp.webp",
+              "thumb": "assets/m3d/5822c02da0_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/m3d/5822c02da0_panodiff_fixed_erp.webp",
+              "thumb": "assets/m3d/5822c02da0_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/m3d/5822c02da0_panodiffusion_erp.webp",
+              "thumb": "assets/m3d/5822c02da0_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/m3d/5822c02da0_hunyuan1_erp.webp",
+              "thumb": "assets/m3d/5822c02da0_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/m3d/5822c02da0_hunyuan2_erp.webp",
+              "thumb": "assets/m3d/5822c02da0_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/m3d/5822c02da0_ours_fixed_erp.webp",
+              "thumb": "assets/m3d/5822c02da0_ours_fixed_thumb.webp"
+            }
+          }
+        }
+      ]
+    },
+    "m3d_caption": {
+      "label": "Matterport3D (With Caption)",
+      "methods": [
+        {
+          "key": "gimbal",
+          "label": "Gimbal360",
+          "short": "Gimbal360",
+          "is_ours": false
+        },
+        {
+          "key": "dit",
+          "label": "DiT360",
+          "short": "DiT360",
+          "is_ours": false
+        },
+        {
+          "key": "spnd",
+          "label": "SpND",
+          "short": "SpND",
+          "is_ours": false
+        },
+        {
+          "key": "panodiff",
+          "label": "PanoDiff",
+          "short": "PanoDiff",
+          "is_ours": false
+        },
+        {
+          "key": "mvd",
+          "label": "MVDiffusion",
+          "short": "MVDiffusion",
+          "is_ours": false
+        },
+        {
+          "key": "hunyuan1",
+          "label": "HunyuanWorld 1.0",
+          "short": "HY-World 1.0",
+          "is_ours": false
+        },
+        {
+          "key": "hunyuan2",
+          "label": "HunyuanWorld 2.0",
+          "short": "HY-World 2.0",
+          "is_ours": false
+        },
+        {
+          "key": "diffusion360",
+          "label": "Diffusion360",
+          "short": "Diffusion360",
+          "is_ours": false
+        },
+        {
+          "key": "ours",
+          "label": "CauPano (Ours)",
+          "short": "Ours",
+          "is_ours": true
+        }
+      ],
+      "matrix_scenes": [
+        {
+          "id": "8194nk5LbLH_c07d4ae8330542a09cf8f8dddb9728ce",
+          "caption": "This is a panorama image. The photo shows a modern, spacious indoor area with a mix of seating options, a fireplace, and large windows, creating a bright and inviting atmosphere.",
+          "input": "assets/m3d/3a2a00a850_input.webp",
+          "methods": {
+            "gimbal": {
+              "erp": "assets/m3d/3a2a00a850_gimbal_erp.webp",
+              "thumb": "assets/m3d/3a2a00a850_gimbal_thumb.webp"
+            },
+            "dit": {
+              "erp": "assets/m3d/3a2a00a850_dit_erp.webp",
+              "thumb": "assets/m3d/3a2a00a850_dit_thumb.webp"
+            },
+            "spnd": {
+              "erp": "assets/m3d/3a2a00a850_spnd_caption_erp.webp",
+              "thumb": "assets/m3d/3a2a00a850_spnd_caption_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/m3d/3a2a00a850_panodiff_caption_erp.webp",
+              "thumb": "assets/m3d/3a2a00a850_panodiff_caption_thumb.webp"
+            },
+            "mvd": {
+              "erp": "assets/m3d/3a2a00a850_mvd_erp.webp",
+              "thumb": "assets/m3d/3a2a00a850_mvd_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/m3d/3a2a00a850_hunyuan1_caption_erp.webp",
+              "thumb": "assets/m3d/3a2a00a850_hunyuan1_caption_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/m3d/3a2a00a850_hunyuan2_caption_erp.webp",
+              "thumb": "assets/m3d/3a2a00a850_hunyuan2_caption_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/m3d/3a2a00a850_diffusion360_caption_erp.webp",
+              "thumb": "assets/m3d/3a2a00a850_diffusion360_caption_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/m3d/3a2a00a850_ours_caption_erp.webp",
+              "thumb": "assets/m3d/3a2a00a850_ours_caption_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "2azQ1b91cZZ_8c913cf4718c4a0991fafeb6528417e8",
+          "caption": "This is a panorama image. The image depicts a spacious, elegantly designed living room with a cozy fireplace, a comfortable sofa, and a well-decorated kitchen area, all set in a warm and inviting atmosphere.",
+          "input": "assets/m3d/3347140b46_input.webp",
+          "methods": {
+            "gimbal": {
+              "erp": "assets/m3d/3347140b46_gimbal_erp.webp",
+              "thumb": "assets/m3d/3347140b46_gimbal_thumb.webp"
+            },
+            "dit": {
+              "erp": "assets/m3d/3347140b46_dit_erp.webp",
+              "thumb": "assets/m3d/3347140b46_dit_thumb.webp"
+            },
+            "spnd": {
+              "erp": "assets/m3d/3347140b46_spnd_caption_erp.webp",
+              "thumb": "assets/m3d/3347140b46_spnd_caption_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/m3d/3347140b46_panodiff_caption_erp.webp",
+              "thumb": "assets/m3d/3347140b46_panodiff_caption_thumb.webp"
+            },
+            "mvd": {
+              "erp": "assets/m3d/3347140b46_mvd_erp.webp",
+              "thumb": "assets/m3d/3347140b46_mvd_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/m3d/3347140b46_hunyuan1_caption_erp.webp",
+              "thumb": "assets/m3d/3347140b46_hunyuan1_caption_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/m3d/3347140b46_hunyuan2_caption_erp.webp",
+              "thumb": "assets/m3d/3347140b46_hunyuan2_caption_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/m3d/3347140b46_diffusion360_caption_erp.webp",
+              "thumb": "assets/m3d/3347140b46_diffusion360_caption_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/m3d/3347140b46_ours_caption_erp.webp",
+              "thumb": "assets/m3d/3347140b46_ours_caption_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "2azQ1b91cZZ_76a02b415daa46f3bb050260c486b570",
+          "caption": "This is a panorama image. The image depicts a spacious, elegantly designed dining area with a large wooden table, surrounded by chairs, and adorned with a chandelier. The room features arched doorways, tiled flooring, and a large painting on the wall, with natural light streaming in through the windows.",
+          "input": "assets/m3d/60eebbc146_input.webp",
+          "methods": {
+            "gimbal": {
+              "erp": "assets/m3d/60eebbc146_gimbal_erp.webp",
+              "thumb": "assets/m3d/60eebbc146_gimbal_thumb.webp"
+            },
+            "dit": {
+              "erp": "assets/m3d/60eebbc146_dit_erp.webp",
+              "thumb": "assets/m3d/60eebbc146_dit_thumb.webp"
+            },
+            "spnd": {
+              "erp": "assets/m3d/60eebbc146_spnd_caption_erp.webp",
+              "thumb": "assets/m3d/60eebbc146_spnd_caption_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/m3d/60eebbc146_panodiff_caption_erp.webp",
+              "thumb": "assets/m3d/60eebbc146_panodiff_caption_thumb.webp"
+            },
+            "mvd": {
+              "erp": "assets/m3d/60eebbc146_mvd_erp.webp",
+              "thumb": "assets/m3d/60eebbc146_mvd_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/m3d/60eebbc146_hunyuan1_caption_erp.webp",
+              "thumb": "assets/m3d/60eebbc146_hunyuan1_caption_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/m3d/60eebbc146_hunyuan2_caption_erp.webp",
+              "thumb": "assets/m3d/60eebbc146_hunyuan2_caption_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/m3d/60eebbc146_diffusion360_caption_erp.webp",
+              "thumb": "assets/m3d/60eebbc146_diffusion360_caption_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/m3d/60eebbc146_ours_caption_erp.webp",
+              "thumb": "assets/m3d/60eebbc146_ours_caption_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "QUCTc6BB5sX_652f7a14dd5a4b4381a0316030bd0dde",
+          "caption": "This is a panorama image. The image depicts a spacious, elegantly designed living room with a high ceiling, featuring a mix of modern and traditional furniture, including sofas, chairs, and a wooden table adorned with a floral arrangement.",
+          "input": "assets/m3d/bfdf42e014_input.webp",
+          "methods": {
+            "gimbal": {
+              "erp": "assets/m3d/bfdf42e014_gimbal_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_gimbal_thumb.webp"
+            },
+            "dit": {
+              "erp": "assets/m3d/bfdf42e014_dit_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_dit_thumb.webp"
+            },
+            "spnd": {
+              "erp": "assets/m3d/bfdf42e014_spnd_caption_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_spnd_caption_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/m3d/bfdf42e014_panodiff_caption_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_panodiff_caption_thumb.webp"
+            },
+            "mvd": {
+              "erp": "assets/m3d/bfdf42e014_mvd_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_mvd_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/m3d/bfdf42e014_hunyuan1_caption_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_hunyuan1_caption_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/m3d/bfdf42e014_hunyuan2_caption_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_hunyuan2_caption_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/m3d/bfdf42e014_diffusion360_caption_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_diffusion360_caption_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/m3d/bfdf42e014_ours_caption_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_ours_caption_thumb.webp"
+            }
+          }
+        }
+      ],
+      "compare_scenes": [
+        {
+          "id": "8194nk5LbLH_c07d4ae8330542a09cf8f8dddb9728ce",
+          "caption": "This is a panorama image. The photo shows a modern, spacious indoor area with a mix of seating options, a fireplace, and large windows, creating a bright and inviting atmosphere.",
+          "input": "assets/m3d/3a2a00a850_input.webp",
+          "methods": {
+            "gimbal": {
+              "erp": "assets/m3d/3a2a00a850_gimbal_erp.webp",
+              "thumb": "assets/m3d/3a2a00a850_gimbal_thumb.webp"
+            },
+            "dit": {
+              "erp": "assets/m3d/3a2a00a850_dit_erp.webp",
+              "thumb": "assets/m3d/3a2a00a850_dit_thumb.webp"
+            },
+            "spnd": {
+              "erp": "assets/m3d/3a2a00a850_spnd_caption_erp.webp",
+              "thumb": "assets/m3d/3a2a00a850_spnd_caption_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/m3d/3a2a00a850_panodiff_caption_erp.webp",
+              "thumb": "assets/m3d/3a2a00a850_panodiff_caption_thumb.webp"
+            },
+            "mvd": {
+              "erp": "assets/m3d/3a2a00a850_mvd_erp.webp",
+              "thumb": "assets/m3d/3a2a00a850_mvd_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/m3d/3a2a00a850_hunyuan1_caption_erp.webp",
+              "thumb": "assets/m3d/3a2a00a850_hunyuan1_caption_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/m3d/3a2a00a850_hunyuan2_caption_erp.webp",
+              "thumb": "assets/m3d/3a2a00a850_hunyuan2_caption_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/m3d/3a2a00a850_diffusion360_caption_erp.webp",
+              "thumb": "assets/m3d/3a2a00a850_diffusion360_caption_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/m3d/3a2a00a850_ours_caption_erp.webp",
+              "thumb": "assets/m3d/3a2a00a850_ours_caption_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "2azQ1b91cZZ_8c913cf4718c4a0991fafeb6528417e8",
+          "caption": "This is a panorama image. The image depicts a spacious, elegantly designed living room with a cozy fireplace, a comfortable sofa, and a well-decorated kitchen area, all set in a warm and inviting atmosphere.",
+          "input": "assets/m3d/3347140b46_input.webp",
+          "methods": {
+            "gimbal": {
+              "erp": "assets/m3d/3347140b46_gimbal_erp.webp",
+              "thumb": "assets/m3d/3347140b46_gimbal_thumb.webp"
+            },
+            "dit": {
+              "erp": "assets/m3d/3347140b46_dit_erp.webp",
+              "thumb": "assets/m3d/3347140b46_dit_thumb.webp"
+            },
+            "spnd": {
+              "erp": "assets/m3d/3347140b46_spnd_caption_erp.webp",
+              "thumb": "assets/m3d/3347140b46_spnd_caption_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/m3d/3347140b46_panodiff_caption_erp.webp",
+              "thumb": "assets/m3d/3347140b46_panodiff_caption_thumb.webp"
+            },
+            "mvd": {
+              "erp": "assets/m3d/3347140b46_mvd_erp.webp",
+              "thumb": "assets/m3d/3347140b46_mvd_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/m3d/3347140b46_hunyuan1_caption_erp.webp",
+              "thumb": "assets/m3d/3347140b46_hunyuan1_caption_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/m3d/3347140b46_hunyuan2_caption_erp.webp",
+              "thumb": "assets/m3d/3347140b46_hunyuan2_caption_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/m3d/3347140b46_diffusion360_caption_erp.webp",
+              "thumb": "assets/m3d/3347140b46_diffusion360_caption_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/m3d/3347140b46_ours_caption_erp.webp",
+              "thumb": "assets/m3d/3347140b46_ours_caption_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "2azQ1b91cZZ_76a02b415daa46f3bb050260c486b570",
+          "caption": "This is a panorama image. The image depicts a spacious, elegantly designed dining area with a large wooden table, surrounded by chairs, and adorned with a chandelier. The room features arched doorways, tiled flooring, and a large painting on the wall, with natural light streaming in through the windows.",
+          "input": "assets/m3d/60eebbc146_input.webp",
+          "methods": {
+            "gimbal": {
+              "erp": "assets/m3d/60eebbc146_gimbal_erp.webp",
+              "thumb": "assets/m3d/60eebbc146_gimbal_thumb.webp"
+            },
+            "dit": {
+              "erp": "assets/m3d/60eebbc146_dit_erp.webp",
+              "thumb": "assets/m3d/60eebbc146_dit_thumb.webp"
+            },
+            "spnd": {
+              "erp": "assets/m3d/60eebbc146_spnd_caption_erp.webp",
+              "thumb": "assets/m3d/60eebbc146_spnd_caption_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/m3d/60eebbc146_panodiff_caption_erp.webp",
+              "thumb": "assets/m3d/60eebbc146_panodiff_caption_thumb.webp"
+            },
+            "mvd": {
+              "erp": "assets/m3d/60eebbc146_mvd_erp.webp",
+              "thumb": "assets/m3d/60eebbc146_mvd_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/m3d/60eebbc146_hunyuan1_caption_erp.webp",
+              "thumb": "assets/m3d/60eebbc146_hunyuan1_caption_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/m3d/60eebbc146_hunyuan2_caption_erp.webp",
+              "thumb": "assets/m3d/60eebbc146_hunyuan2_caption_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/m3d/60eebbc146_diffusion360_caption_erp.webp",
+              "thumb": "assets/m3d/60eebbc146_diffusion360_caption_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/m3d/60eebbc146_ours_caption_erp.webp",
+              "thumb": "assets/m3d/60eebbc146_ours_caption_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "QUCTc6BB5sX_652f7a14dd5a4b4381a0316030bd0dde",
+          "caption": "This is a panorama image. The image depicts a spacious, elegantly designed living room with a high ceiling, featuring a mix of modern and traditional furniture, including sofas, chairs, and a wooden table adorned with a floral arrangement.",
+          "input": "assets/m3d/bfdf42e014_input.webp",
+          "methods": {
+            "gimbal": {
+              "erp": "assets/m3d/bfdf42e014_gimbal_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_gimbal_thumb.webp"
+            },
+            "dit": {
+              "erp": "assets/m3d/bfdf42e014_dit_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_dit_thumb.webp"
+            },
+            "spnd": {
+              "erp": "assets/m3d/bfdf42e014_spnd_caption_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_spnd_caption_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/m3d/bfdf42e014_panodiff_caption_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_panodiff_caption_thumb.webp"
+            },
+            "mvd": {
+              "erp": "assets/m3d/bfdf42e014_mvd_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_mvd_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/m3d/bfdf42e014_hunyuan1_caption_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_hunyuan1_caption_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/m3d/bfdf42e014_hunyuan2_caption_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_hunyuan2_caption_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/m3d/bfdf42e014_diffusion360_caption_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_diffusion360_caption_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/m3d/bfdf42e014_ours_caption_erp.webp",
+              "thumb": "assets/m3d/bfdf42e014_ours_caption_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "TbHJrupSAjP_652f16c963b442178288cefb6da6b922",
+          "caption": "This is a panorama image. The photo depicts a modern, spacious living room with a dark wooden floor, a large entertainment center, a pool table, and various decorative elements, including plants, books, and artwork.",
+          "input": "assets/m3d/5eff73b5e9_input.webp",
+          "methods": {
+            "gimbal": {
+              "erp": "assets/m3d/5eff73b5e9_gimbal_erp.webp",
+              "thumb": "assets/m3d/5eff73b5e9_gimbal_thumb.webp"
+            },
+            "dit": {
+              "erp": "assets/m3d/5eff73b5e9_dit_erp.webp",
+              "thumb": "assets/m3d/5eff73b5e9_dit_thumb.webp"
+            },
+            "spnd": {
+              "erp": "assets/m3d/5eff73b5e9_spnd_caption_erp.webp",
+              "thumb": "assets/m3d/5eff73b5e9_spnd_caption_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/m3d/5eff73b5e9_panodiff_caption_erp.webp",
+              "thumb": "assets/m3d/5eff73b5e9_panodiff_caption_thumb.webp"
+            },
+            "mvd": {
+              "erp": "assets/m3d/5eff73b5e9_mvd_erp.webp",
+              "thumb": "assets/m3d/5eff73b5e9_mvd_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/m3d/5eff73b5e9_hunyuan1_caption_erp.webp",
+              "thumb": "assets/m3d/5eff73b5e9_hunyuan1_caption_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/m3d/5eff73b5e9_hunyuan2_caption_erp.webp",
+              "thumb": "assets/m3d/5eff73b5e9_hunyuan2_caption_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/m3d/5eff73b5e9_diffusion360_caption_erp.webp",
+              "thumb": "assets/m3d/5eff73b5e9_diffusion360_caption_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/m3d/5eff73b5e9_ours_caption_erp.webp",
+              "thumb": "assets/m3d/5eff73b5e9_ours_caption_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "TbHJrupSAjP_74ec0b19076c4129b8b9ee0ae93de41c",
+          "caption": "This is a panorama image. The image depicts a spacious, well-lit entryway with a staircase, decorative wall art, a console table with plants, and a view into a cozy living room with a sofa and a coffee table.",
+          "input": "assets/m3d/e35e676aff_input.webp",
+          "methods": {
+            "gimbal": {
+              "erp": "assets/m3d/e35e676aff_gimbal_erp.webp",
+              "thumb": "assets/m3d/e35e676aff_gimbal_thumb.webp"
+            },
+            "dit": {
+              "erp": "assets/m3d/e35e676aff_dit_erp.webp",
+              "thumb": "assets/m3d/e35e676aff_dit_thumb.webp"
+            },
+            "spnd": {
+              "erp": "assets/m3d/e35e676aff_spnd_caption_erp.webp",
+              "thumb": "assets/m3d/e35e676aff_spnd_caption_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/m3d/e35e676aff_panodiff_caption_erp.webp",
+              "thumb": "assets/m3d/e35e676aff_panodiff_caption_thumb.webp"
+            },
+            "mvd": {
+              "erp": "assets/m3d/e35e676aff_mvd_erp.webp",
+              "thumb": "assets/m3d/e35e676aff_mvd_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/m3d/e35e676aff_hunyuan1_caption_erp.webp",
+              "thumb": "assets/m3d/e35e676aff_hunyuan1_caption_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/m3d/e35e676aff_hunyuan2_caption_erp.webp",
+              "thumb": "assets/m3d/e35e676aff_hunyuan2_caption_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/m3d/e35e676aff_diffusion360_caption_erp.webp",
+              "thumb": "assets/m3d/e35e676aff_diffusion360_caption_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/m3d/e35e676aff_ours_caption_erp.webp",
+              "thumb": "assets/m3d/e35e676aff_ours_caption_thumb.webp"
+            }
+          }
+        }
+      ]
+    },
+    "s3d": {
+      "label": "Structured3D",
+      "methods": [
+        {
+          "key": "spnd",
+          "label": "SpND",
+          "short": "SpND",
+          "is_ours": false
+        },
+        {
+          "key": "diffusion360",
+          "label": "Diffusion360",
+          "short": "Diffusion360",
+          "is_ours": false
+        },
+        {
+          "key": "panodiff",
+          "label": "PanoDiff",
+          "short": "PanoDiff",
+          "is_ours": false
+        },
+        {
+          "key": "panodiffusion",
+          "label": "PanoDiffusion",
+          "short": "PanoDiffusion",
+          "is_ours": false
+        },
+        {
+          "key": "hunyuan1",
+          "label": "HunyuanWorld 1.0",
+          "short": "HY-World 1.0",
+          "is_ours": false
+        },
+        {
+          "key": "hunyuan2",
+          "label": "HunyuanWorld 2.0",
+          "short": "HY-World 2.0",
+          "is_ours": false
+        },
+        {
+          "key": "ours",
+          "label": "CauPano (Ours)",
+          "short": "Ours",
+          "is_ours": true
+        }
+      ],
+      "matrix_scenes": [
+        {
+          "id": "scene_03250_863711",
+          "caption": "",
+          "input": "assets/s3d/576d8fb84b_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/s3d/576d8fb84b_spnd_fixed_erp.webp",
+              "thumb": "assets/s3d/576d8fb84b_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/s3d/576d8fb84b_diffusion360_erp.webp",
+              "thumb": "assets/s3d/576d8fb84b_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/s3d/576d8fb84b_panodiff_fixed_erp.webp",
+              "thumb": "assets/s3d/576d8fb84b_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/s3d/576d8fb84b_panodiffusion_erp.webp",
+              "thumb": "assets/s3d/576d8fb84b_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/s3d/576d8fb84b_hunyuan1_erp.webp",
+              "thumb": "assets/s3d/576d8fb84b_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/s3d/576d8fb84b_hunyuan2_erp.webp",
+              "thumb": "assets/s3d/576d8fb84b_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/s3d/576d8fb84b_ours_fixed_erp.webp",
+              "thumb": "assets/s3d/576d8fb84b_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "scene_03252_687587",
+          "caption": "",
+          "input": "assets/s3d/bddccb5054_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/s3d/bddccb5054_spnd_fixed_erp.webp",
+              "thumb": "assets/s3d/bddccb5054_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/s3d/bddccb5054_diffusion360_erp.webp",
+              "thumb": "assets/s3d/bddccb5054_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/s3d/bddccb5054_panodiff_fixed_erp.webp",
+              "thumb": "assets/s3d/bddccb5054_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/s3d/bddccb5054_panodiffusion_erp.webp",
+              "thumb": "assets/s3d/bddccb5054_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/s3d/bddccb5054_hunyuan1_erp.webp",
+              "thumb": "assets/s3d/bddccb5054_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/s3d/bddccb5054_hunyuan2_erp.webp",
+              "thumb": "assets/s3d/bddccb5054_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/s3d/bddccb5054_ours_fixed_erp.webp",
+              "thumb": "assets/s3d/bddccb5054_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "scene_03265_141",
+          "caption": "",
+          "input": "assets/s3d/ed791d2561_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/s3d/ed791d2561_spnd_fixed_erp.webp",
+              "thumb": "assets/s3d/ed791d2561_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/s3d/ed791d2561_diffusion360_erp.webp",
+              "thumb": "assets/s3d/ed791d2561_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/s3d/ed791d2561_panodiff_fixed_erp.webp",
+              "thumb": "assets/s3d/ed791d2561_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/s3d/ed791d2561_panodiffusion_erp.webp",
+              "thumb": "assets/s3d/ed791d2561_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/s3d/ed791d2561_hunyuan1_erp.webp",
+              "thumb": "assets/s3d/ed791d2561_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/s3d/ed791d2561_hunyuan2_erp.webp",
+              "thumb": "assets/s3d/ed791d2561_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/s3d/ed791d2561_ours_fixed_erp.webp",
+              "thumb": "assets/s3d/ed791d2561_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "scene_03266_684",
+          "caption": "",
+          "input": "assets/s3d/caea60554d_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/s3d/caea60554d_spnd_fixed_erp.webp",
+              "thumb": "assets/s3d/caea60554d_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/s3d/caea60554d_diffusion360_erp.webp",
+              "thumb": "assets/s3d/caea60554d_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/s3d/caea60554d_panodiff_fixed_erp.webp",
+              "thumb": "assets/s3d/caea60554d_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/s3d/caea60554d_panodiffusion_erp.webp",
+              "thumb": "assets/s3d/caea60554d_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/s3d/caea60554d_hunyuan1_erp.webp",
+              "thumb": "assets/s3d/caea60554d_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/s3d/caea60554d_hunyuan2_erp.webp",
+              "thumb": "assets/s3d/caea60554d_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/s3d/caea60554d_ours_fixed_erp.webp",
+              "thumb": "assets/s3d/caea60554d_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "scene_03268_675",
+          "caption": "",
+          "input": "assets/s3d/4bad7a751c_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/s3d/4bad7a751c_spnd_fixed_erp.webp",
+              "thumb": "assets/s3d/4bad7a751c_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/s3d/4bad7a751c_diffusion360_erp.webp",
+              "thumb": "assets/s3d/4bad7a751c_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/s3d/4bad7a751c_panodiff_fixed_erp.webp",
+              "thumb": "assets/s3d/4bad7a751c_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/s3d/4bad7a751c_panodiffusion_erp.webp",
+              "thumb": "assets/s3d/4bad7a751c_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/s3d/4bad7a751c_hunyuan1_erp.webp",
+              "thumb": "assets/s3d/4bad7a751c_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/s3d/4bad7a751c_hunyuan2_erp.webp",
+              "thumb": "assets/s3d/4bad7a751c_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/s3d/4bad7a751c_ours_fixed_erp.webp",
+              "thumb": "assets/s3d/4bad7a751c_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "scene_03268_774",
+          "caption": "",
+          "input": "assets/s3d/2c151453a1_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/s3d/2c151453a1_spnd_fixed_erp.webp",
+              "thumb": "assets/s3d/2c151453a1_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/s3d/2c151453a1_diffusion360_erp.webp",
+              "thumb": "assets/s3d/2c151453a1_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/s3d/2c151453a1_panodiff_fixed_erp.webp",
+              "thumb": "assets/s3d/2c151453a1_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/s3d/2c151453a1_panodiffusion_erp.webp",
+              "thumb": "assets/s3d/2c151453a1_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/s3d/2c151453a1_hunyuan1_erp.webp",
+              "thumb": "assets/s3d/2c151453a1_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/s3d/2c151453a1_hunyuan2_erp.webp",
+              "thumb": "assets/s3d/2c151453a1_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/s3d/2c151453a1_ours_fixed_erp.webp",
+              "thumb": "assets/s3d/2c151453a1_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "scene_03269_395",
+          "caption": "",
+          "input": "assets/s3d/9ac98c0da8_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/s3d/9ac98c0da8_spnd_fixed_erp.webp",
+              "thumb": "assets/s3d/9ac98c0da8_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/s3d/9ac98c0da8_diffusion360_erp.webp",
+              "thumb": "assets/s3d/9ac98c0da8_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/s3d/9ac98c0da8_panodiff_fixed_erp.webp",
+              "thumb": "assets/s3d/9ac98c0da8_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/s3d/9ac98c0da8_panodiffusion_erp.webp",
+              "thumb": "assets/s3d/9ac98c0da8_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/s3d/9ac98c0da8_hunyuan1_erp.webp",
+              "thumb": "assets/s3d/9ac98c0da8_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/s3d/9ac98c0da8_hunyuan2_erp.webp",
+              "thumb": "assets/s3d/9ac98c0da8_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/s3d/9ac98c0da8_ours_fixed_erp.webp",
+              "thumb": "assets/s3d/9ac98c0da8_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "scene_03273_143",
+          "caption": "",
+          "input": "assets/s3d/40fd14a2c0_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/s3d/40fd14a2c0_spnd_fixed_erp.webp",
+              "thumb": "assets/s3d/40fd14a2c0_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/s3d/40fd14a2c0_diffusion360_erp.webp",
+              "thumb": "assets/s3d/40fd14a2c0_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/s3d/40fd14a2c0_panodiff_fixed_erp.webp",
+              "thumb": "assets/s3d/40fd14a2c0_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/s3d/40fd14a2c0_panodiffusion_erp.webp",
+              "thumb": "assets/s3d/40fd14a2c0_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/s3d/40fd14a2c0_hunyuan1_erp.webp",
+              "thumb": "assets/s3d/40fd14a2c0_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/s3d/40fd14a2c0_hunyuan2_erp.webp",
+              "thumb": "assets/s3d/40fd14a2c0_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/s3d/40fd14a2c0_ours_fixed_erp.webp",
+              "thumb": "assets/s3d/40fd14a2c0_ours_fixed_thumb.webp"
+            }
+          }
+        }
+      ],
+      "compare_scenes": [
+        {
+          "id": "scene_03265_141",
+          "caption": "",
+          "input": "assets/s3d/ed791d2561_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/s3d/ed791d2561_spnd_fixed_erp.webp",
+              "thumb": "assets/s3d/ed791d2561_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/s3d/ed791d2561_diffusion360_erp.webp",
+              "thumb": "assets/s3d/ed791d2561_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/s3d/ed791d2561_panodiff_fixed_erp.webp",
+              "thumb": "assets/s3d/ed791d2561_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/s3d/ed791d2561_panodiffusion_erp.webp",
+              "thumb": "assets/s3d/ed791d2561_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/s3d/ed791d2561_hunyuan1_erp.webp",
+              "thumb": "assets/s3d/ed791d2561_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/s3d/ed791d2561_hunyuan2_erp.webp",
+              "thumb": "assets/s3d/ed791d2561_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/s3d/ed791d2561_ours_fixed_erp.webp",
+              "thumb": "assets/s3d/ed791d2561_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "scene_03268_774",
+          "caption": "",
+          "input": "assets/s3d/2c151453a1_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/s3d/2c151453a1_spnd_fixed_erp.webp",
+              "thumb": "assets/s3d/2c151453a1_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/s3d/2c151453a1_diffusion360_erp.webp",
+              "thumb": "assets/s3d/2c151453a1_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/s3d/2c151453a1_panodiff_fixed_erp.webp",
+              "thumb": "assets/s3d/2c151453a1_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/s3d/2c151453a1_panodiffusion_erp.webp",
+              "thumb": "assets/s3d/2c151453a1_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/s3d/2c151453a1_hunyuan1_erp.webp",
+              "thumb": "assets/s3d/2c151453a1_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/s3d/2c151453a1_hunyuan2_erp.webp",
+              "thumb": "assets/s3d/2c151453a1_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/s3d/2c151453a1_ours_fixed_erp.webp",
+              "thumb": "assets/s3d/2c151453a1_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "scene_03273_143",
+          "caption": "",
+          "input": "assets/s3d/40fd14a2c0_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/s3d/40fd14a2c0_spnd_fixed_erp.webp",
+              "thumb": "assets/s3d/40fd14a2c0_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/s3d/40fd14a2c0_diffusion360_erp.webp",
+              "thumb": "assets/s3d/40fd14a2c0_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/s3d/40fd14a2c0_panodiff_fixed_erp.webp",
+              "thumb": "assets/s3d/40fd14a2c0_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/s3d/40fd14a2c0_panodiffusion_erp.webp",
+              "thumb": "assets/s3d/40fd14a2c0_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/s3d/40fd14a2c0_hunyuan1_erp.webp",
+              "thumb": "assets/s3d/40fd14a2c0_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/s3d/40fd14a2c0_hunyuan2_erp.webp",
+              "thumb": "assets/s3d/40fd14a2c0_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/s3d/40fd14a2c0_ours_fixed_erp.webp",
+              "thumb": "assets/s3d/40fd14a2c0_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "scene_03252_687587",
+          "caption": "",
+          "input": "assets/s3d/bddccb5054_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/s3d/bddccb5054_spnd_fixed_erp.webp",
+              "thumb": "assets/s3d/bddccb5054_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/s3d/bddccb5054_diffusion360_erp.webp",
+              "thumb": "assets/s3d/bddccb5054_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/s3d/bddccb5054_panodiff_fixed_erp.webp",
+              "thumb": "assets/s3d/bddccb5054_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/s3d/bddccb5054_panodiffusion_erp.webp",
+              "thumb": "assets/s3d/bddccb5054_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/s3d/bddccb5054_hunyuan1_erp.webp",
+              "thumb": "assets/s3d/bddccb5054_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/s3d/bddccb5054_hunyuan2_erp.webp",
+              "thumb": "assets/s3d/bddccb5054_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/s3d/bddccb5054_ours_fixed_erp.webp",
+              "thumb": "assets/s3d/bddccb5054_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "scene_03250_863711",
+          "caption": "",
+          "input": "assets/s3d/576d8fb84b_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/s3d/576d8fb84b_spnd_fixed_erp.webp",
+              "thumb": "assets/s3d/576d8fb84b_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/s3d/576d8fb84b_diffusion360_erp.webp",
+              "thumb": "assets/s3d/576d8fb84b_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/s3d/576d8fb84b_panodiff_fixed_erp.webp",
+              "thumb": "assets/s3d/576d8fb84b_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/s3d/576d8fb84b_panodiffusion_erp.webp",
+              "thumb": "assets/s3d/576d8fb84b_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/s3d/576d8fb84b_hunyuan1_erp.webp",
+              "thumb": "assets/s3d/576d8fb84b_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/s3d/576d8fb84b_hunyuan2_erp.webp",
+              "thumb": "assets/s3d/576d8fb84b_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/s3d/576d8fb84b_ours_fixed_erp.webp",
+              "thumb": "assets/s3d/576d8fb84b_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "scene_03266_684",
+          "caption": "",
+          "input": "assets/s3d/caea60554d_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/s3d/caea60554d_spnd_fixed_erp.webp",
+              "thumb": "assets/s3d/caea60554d_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/s3d/caea60554d_diffusion360_erp.webp",
+              "thumb": "assets/s3d/caea60554d_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/s3d/caea60554d_panodiff_fixed_erp.webp",
+              "thumb": "assets/s3d/caea60554d_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/s3d/caea60554d_panodiffusion_erp.webp",
+              "thumb": "assets/s3d/caea60554d_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/s3d/caea60554d_hunyuan1_erp.webp",
+              "thumb": "assets/s3d/caea60554d_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/s3d/caea60554d_hunyuan2_erp.webp",
+              "thumb": "assets/s3d/caea60554d_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/s3d/caea60554d_ours_fixed_erp.webp",
+              "thumb": "assets/s3d/caea60554d_ours_fixed_thumb.webp"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
