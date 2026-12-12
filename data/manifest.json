@@ -1612,6 +1612,547 @@
           }
         }
       ]
+    },
+    "sun360": {
+      "label": "SUN360",
+      "methods": [
+        {
+          "key": "spnd",
+          "label": "SpND",
+          "short": "SpND",
+          "is_ours": false
+        },
+        {
+          "key": "diffusion360",
+          "label": "Diffusion360",
+          "short": "Diffusion360",
+          "is_ours": false
+        },
+        {
+          "key": "panodiff",
+          "label": "PanoDiff",
+          "short": "PanoDiff",
+          "is_ours": false
+        },
+        {
+          "key": "panodiffusion",
+          "label": "PanoDiffusion",
+          "short": "PanoDiffusion",
+          "is_ours": false
+        },
+        {
+          "key": "hunyuan1",
+          "label": "HunyuanWorld 1.0",
+          "short": "HY-World 1.0",
+          "is_ours": false
+        },
+        {
+          "key": "hunyuan2",
+          "label": "HunyuanWorld 2.0",
+          "short": "HY-World 2.0",
+          "is_ours": false
+        },
+        {
+          "key": "ours",
+          "label": "CauPano (Ours)",
+          "short": "Ours",
+          "is_ours": true
+        }
+      ],
+      "matrix_scenes": [
+        {
+          "id": "train_pano_akzdmahorywusg",
+          "caption": "",
+          "input": "assets/sun360/54e9e1bd93_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/sun360/54e9e1bd93_spnd_fixed_erp.webp",
+              "thumb": "assets/sun360/54e9e1bd93_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/sun360/54e9e1bd93_diffusion360_erp.webp",
+              "thumb": "assets/sun360/54e9e1bd93_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/sun360/54e9e1bd93_panodiff_fixed_erp.webp",
+              "thumb": "assets/sun360/54e9e1bd93_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/sun360/54e9e1bd93_panodiffusion_erp.webp",
+              "thumb": "assets/sun360/54e9e1bd93_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/sun360/54e9e1bd93_hunyuan1_erp.webp",
+              "thumb": "assets/sun360/54e9e1bd93_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/sun360/54e9e1bd93_hunyuan2_erp.webp",
+              "thumb": "assets/sun360/54e9e1bd93_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/sun360/54e9e1bd93_ours_fixed_erp.webp",
+              "thumb": "assets/sun360/54e9e1bd93_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "train_pano_amkaobciwggfuy",
+          "caption": "",
+          "input": "assets/sun360/f09ab67da8_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/sun360/f09ab67da8_spnd_fixed_erp.webp",
+              "thumb": "assets/sun360/f09ab67da8_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/sun360/f09ab67da8_diffusion360_erp.webp",
+              "thumb": "assets/sun360/f09ab67da8_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/sun360/f09ab67da8_panodiff_fixed_erp.webp",
+              "thumb": "assets/sun360/f09ab67da8_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/sun360/f09ab67da8_panodiffusion_erp.webp",
+              "thumb": "assets/sun360/f09ab67da8_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/sun360/f09ab67da8_hunyuan1_erp.webp",
+              "thumb": "assets/sun360/f09ab67da8_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/sun360/f09ab67da8_hunyuan2_erp.webp",
+              "thumb": "assets/sun360/f09ab67da8_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/sun360/f09ab67da8_ours_fixed_erp.webp",
+              "thumb": "assets/sun360/f09ab67da8_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "train_pano_0bd476aea59848b964b8506607a8c235",
+          "caption": "",
+          "input": "assets/sun360/f3f5565fc2_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/sun360/f3f5565fc2_spnd_fixed_erp.webp",
+              "thumb": "assets/sun360/f3f5565fc2_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/sun360/f3f5565fc2_diffusion360_erp.webp",
+              "thumb": "assets/sun360/f3f5565fc2_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/sun360/f3f5565fc2_panodiff_fixed_erp.webp",
+              "thumb": "assets/sun360/f3f5565fc2_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/sun360/f3f5565fc2_panodiffusion_erp.webp",
+              "thumb": "assets/sun360/f3f5565fc2_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/sun360/f3f5565fc2_hunyuan1_erp.webp",
+              "thumb": "assets/sun360/f3f5565fc2_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/sun360/f3f5565fc2_hunyuan2_erp.webp",
+              "thumb": "assets/sun360/f3f5565fc2_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/sun360/f3f5565fc2_ours_fixed_erp.webp",
+              "thumb": "assets/sun360/f3f5565fc2_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "train_pano_adremnuqxqrofw",
+          "caption": "",
+          "input": "assets/sun360/0d6422936e_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/sun360/0d6422936e_spnd_fixed_erp.webp",
+              "thumb": "assets/sun360/0d6422936e_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/sun360/0d6422936e_diffusion360_erp.webp",
+              "thumb": "assets/sun360/0d6422936e_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/sun360/0d6422936e_panodiff_fixed_erp.webp",
+              "thumb": "assets/sun360/0d6422936e_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/sun360/0d6422936e_panodiffusion_erp.webp",
+              "thumb": "assets/sun360/0d6422936e_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/sun360/0d6422936e_hunyuan1_erp.webp",
+              "thumb": "assets/sun360/0d6422936e_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/sun360/0d6422936e_hunyuan2_erp.webp",
+              "thumb": "assets/sun360/0d6422936e_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/sun360/0d6422936e_ours_fixed_erp.webp",
+              "thumb": "assets/sun360/0d6422936e_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "train_pano_aitdsxvujwficm",
+          "caption": "",
+          "input": "assets/sun360/0ab4fd4b6b_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/sun360/0ab4fd4b6b_spnd_fixed_erp.webp",
+              "thumb": "assets/sun360/0ab4fd4b6b_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/sun360/0ab4fd4b6b_diffusion360_erp.webp",
+              "thumb": "assets/sun360/0ab4fd4b6b_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/sun360/0ab4fd4b6b_panodiff_fixed_erp.webp",
+              "thumb": "assets/sun360/0ab4fd4b6b_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/sun360/0ab4fd4b6b_panodiffusion_erp.webp",
+              "thumb": "assets/sun360/0ab4fd4b6b_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/sun360/0ab4fd4b6b_hunyuan1_erp.webp",
+              "thumb": "assets/sun360/0ab4fd4b6b_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/sun360/0ab4fd4b6b_hunyuan2_erp.webp",
+              "thumb": "assets/sun360/0ab4fd4b6b_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/sun360/0ab4fd4b6b_ours_fixed_erp.webp",
+              "thumb": "assets/sun360/0ab4fd4b6b_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "train_pano_aqsnzlhqsugdfk",
+          "caption": "",
+          "input": "assets/sun360/bbdca7f51e_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/sun360/bbdca7f51e_spnd_fixed_erp.webp",
+              "thumb": "assets/sun360/bbdca7f51e_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/sun360/bbdca7f51e_diffusion360_erp.webp",
+              "thumb": "assets/sun360/bbdca7f51e_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/sun360/bbdca7f51e_panodiff_fixed_erp.webp",
+              "thumb": "assets/sun360/bbdca7f51e_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/sun360/bbdca7f51e_panodiffusion_erp.webp",
+              "thumb": "assets/sun360/bbdca7f51e_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/sun360/bbdca7f51e_hunyuan1_erp.webp",
+              "thumb": "assets/sun360/bbdca7f51e_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/sun360/bbdca7f51e_hunyuan2_erp.webp",
+              "thumb": "assets/sun360/bbdca7f51e_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/sun360/bbdca7f51e_ours_fixed_erp.webp",
+              "thumb": "assets/sun360/bbdca7f51e_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "train_pano_678f7677ec8217f8984aba45394b0000",
+          "caption": "",
+          "input": "assets/sun360/561ff804f0_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/sun360/561ff804f0_spnd_fixed_erp.webp",
+              "thumb": "assets/sun360/561ff804f0_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/sun360/561ff804f0_diffusion360_erp.webp",
+              "thumb": "assets/sun360/561ff804f0_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/sun360/561ff804f0_panodiff_fixed_erp.webp",
+              "thumb": "assets/sun360/561ff804f0_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/sun360/561ff804f0_panodiffusion_erp.webp",
+              "thumb": "assets/sun360/561ff804f0_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/sun360/561ff804f0_hunyuan1_erp.webp",
+              "thumb": "assets/sun360/561ff804f0_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/sun360/561ff804f0_hunyuan2_erp.webp",
+              "thumb": "assets/sun360/561ff804f0_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/sun360/561ff804f0_ours_fixed_erp.webp",
+              "thumb": "assets/sun360/561ff804f0_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "train_pano_adqaqmooxgiqjf",
+          "caption": "",
+          "input": "assets/sun360/85a2be93e8_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/sun360/85a2be93e8_spnd_fixed_erp.webp",
+              "thumb": "assets/sun360/85a2be93e8_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/sun360/85a2be93e8_diffusion360_erp.webp",
+              "thumb": "assets/sun360/85a2be93e8_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/sun360/85a2be93e8_panodiff_fixed_erp.webp",
+              "thumb": "assets/sun360/85a2be93e8_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/sun360/85a2be93e8_panodiffusion_erp.webp",
+              "thumb": "assets/sun360/85a2be93e8_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/sun360/85a2be93e8_hunyuan1_erp.webp",
+              "thumb": "assets/sun360/85a2be93e8_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/sun360/85a2be93e8_hunyuan2_erp.webp",
+              "thumb": "assets/sun360/85a2be93e8_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/sun360/85a2be93e8_ours_fixed_erp.webp",
+              "thumb": "assets/sun360/85a2be93e8_ours_fixed_thumb.webp"
+            }
+          }
+        }
+      ],
+      "compare_scenes": [
+        {
+          "id": "train_pano_akzdmahorywusg",
+          "caption": "",
+          "input": "assets/sun360/54e9e1bd93_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/sun360/54e9e1bd93_spnd_fixed_erp.webp",
+              "thumb": "assets/sun360/54e9e1bd93_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/sun360/54e9e1bd93_diffusion360_erp.webp",
+              "thumb": "assets/sun360/54e9e1bd93_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/sun360/54e9e1bd93_panodiff_fixed_erp.webp",
+              "thumb": "assets/sun360/54e9e1bd93_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/sun360/54e9e1bd93_panodiffusion_erp.webp",
+              "thumb": "assets/sun360/54e9e1bd93_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/sun360/54e9e1bd93_hunyuan1_erp.webp",
+              "thumb": "assets/sun360/54e9e1bd93_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/sun360/54e9e1bd93_hunyuan2_erp.webp",
+              "thumb": "assets/sun360/54e9e1bd93_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/sun360/54e9e1bd93_ours_fixed_erp.webp",
+              "thumb": "assets/sun360/54e9e1bd93_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "train_pano_amkaobciwggfuy",
+          "caption": "",
+          "input": "assets/sun360/f09ab67da8_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/sun360/f09ab67da8_spnd_fixed_erp.webp",
+              "thumb": "assets/sun360/f09ab67da8_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/sun360/f09ab67da8_diffusion360_erp.webp",
+              "thumb": "assets/sun360/f09ab67da8_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/sun360/f09ab67da8_panodiff_fixed_erp.webp",
+              "thumb": "assets/sun360/f09ab67da8_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/sun360/f09ab67da8_panodiffusion_erp.webp",
+              "thumb": "assets/sun360/f09ab67da8_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/sun360/f09ab67da8_hunyuan1_erp.webp",
+              "thumb": "assets/sun360/f09ab67da8_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/sun360/f09ab67da8_hunyuan2_erp.webp",
+              "thumb": "assets/sun360/f09ab67da8_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/sun360/f09ab67da8_ours_fixed_erp.webp",
+              "thumb": "assets/sun360/f09ab67da8_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "train_pano_0bd476aea59848b964b8506607a8c235",
+          "caption": "",
+          "input": "assets/sun360/f3f5565fc2_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/sun360/f3f5565fc2_spnd_fixed_erp.webp",
+              "thumb": "assets/sun360/f3f5565fc2_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/sun360/f3f5565fc2_diffusion360_erp.webp",
+              "thumb": "assets/sun360/f3f5565fc2_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/sun360/f3f5565fc2_panodiff_fixed_erp.webp",
+              "thumb": "assets/sun360/f3f5565fc2_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/sun360/f3f5565fc2_panodiffusion_erp.webp",
+              "thumb": "assets/sun360/f3f5565fc2_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/sun360/f3f5565fc2_hunyuan1_erp.webp",
+              "thumb": "assets/sun360/f3f5565fc2_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/sun360/f3f5565fc2_hunyuan2_erp.webp",
+              "thumb": "assets/sun360/f3f5565fc2_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/sun360/f3f5565fc2_ours_fixed_erp.webp",
+              "thumb": "assets/sun360/f3f5565fc2_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "train_pano_adremnuqxqrofw",
+          "caption": "",
+          "input": "assets/sun360/0d6422936e_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/sun360/0d6422936e_spnd_fixed_erp.webp",
+              "thumb": "assets/sun360/0d6422936e_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/sun360/0d6422936e_diffusion360_erp.webp",
+              "thumb": "assets/sun360/0d6422936e_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/sun360/0d6422936e_panodiff_fixed_erp.webp",
+              "thumb": "assets/sun360/0d6422936e_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/sun360/0d6422936e_panodiffusion_erp.webp",
+              "thumb": "assets/sun360/0d6422936e_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/sun360/0d6422936e_hunyuan1_erp.webp",
+              "thumb": "assets/sun360/0d6422936e_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/sun360/0d6422936e_hunyuan2_erp.webp",
+              "thumb": "assets/sun360/0d6422936e_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/sun360/0d6422936e_ours_fixed_erp.webp",
+              "thumb": "assets/sun360/0d6422936e_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "train_pano_aitdsxvujwficm",
+          "caption": "",
+          "input": "assets/sun360/0ab4fd4b6b_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/sun360/0ab4fd4b6b_spnd_fixed_erp.webp",
+              "thumb": "assets/sun360/0ab4fd4b6b_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/sun360/0ab4fd4b6b_diffusion360_erp.webp",
+              "thumb": "assets/sun360/0ab4fd4b6b_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/sun360/0ab4fd4b6b_panodiff_fixed_erp.webp",
+              "thumb": "assets/sun360/0ab4fd4b6b_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/sun360/0ab4fd4b6b_panodiffusion_erp.webp",
+              "thumb": "assets/sun360/0ab4fd4b6b_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/sun360/0ab4fd4b6b_hunyuan1_erp.webp",
+              "thumb": "assets/sun360/0ab4fd4b6b_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/sun360/0ab4fd4b6b_hunyuan2_erp.webp",
+              "thumb": "assets/sun360/0ab4fd4b6b_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/sun360/0ab4fd4b6b_ours_fixed_erp.webp",
+              "thumb": "assets/sun360/0ab4fd4b6b_ours_fixed_thumb.webp"
+            }
+          }
+        },
+        {
+          "id": "train_pano_aqsnzlhqsugdfk",
+          "caption": "",
+          "input": "assets/sun360/bbdca7f51e_input.webp",
+          "methods": {
+            "spnd": {
+              "erp": "assets/sun360/bbdca7f51e_spnd_fixed_erp.webp",
+              "thumb": "assets/sun360/bbdca7f51e_spnd_fixed_thumb.webp"
+            },
+            "diffusion360": {
+              "erp": "assets/sun360/bbdca7f51e_diffusion360_erp.webp",
+              "thumb": "assets/sun360/bbdca7f51e_diffusion360_thumb.webp"
+            },
+            "panodiff": {
+              "erp": "assets/sun360/bbdca7f51e_panodiff_fixed_erp.webp",
+              "thumb": "assets/sun360/bbdca7f51e_panodiff_fixed_thumb.webp"
+            },
+            "panodiffusion": {
+              "erp": "assets/sun360/bbdca7f51e_panodiffusion_erp.webp",
+              "thumb": "assets/sun360/bbdca7f51e_panodiffusion_thumb.webp"
+            },
+            "hunyuan1": {
+              "erp": "assets/sun360/bbdca7f51e_hunyuan1_erp.webp",
+              "thumb": "assets/sun360/bbdca7f51e_hunyuan1_thumb.webp"
+            },
+            "hunyuan2": {
+              "erp": "assets/sun360/bbdca7f51e_hunyuan2_erp.webp",
+              "thumb": "assets/sun360/bbdca7f51e_hunyuan2_thumb.webp"
+            },
+            "ours": {
+              "erp": "assets/sun360/bbdca7f51e_ours_fixed_erp.webp",
+              "thumb": "assets/sun360/bbdca7f51e_ours_fixed_thumb.webp"
+            }
+          }
+        }
+      ]
     }
   }
 }

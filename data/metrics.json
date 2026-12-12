@@ -622,5 +622,185 @@
         }
       }
     ]
+  },
+  "sun360": {
+    "methods": [
+      "SpND",
+      "Diffusion360",
+      "PanoDiff",
+      "PanoDiffusion",
+      "CauPano (Ours)"
+    ],
+    "metrics": [
+      {
+        "name": "FID ↓",
+        "group": "Distribution & Realism",
+        "direction": "down",
+        "decimals": 2,
+        "values": {
+          "SpND": 84.52290552380413,
+          "Diffusion360": 88.96575873684549,
+          "PanoDiff": 103.1257024163975,
+          "PanoDiffusion": 82.67517887025505,
+          "CauPano (Ours)": 49.1138557831637
+        }
+      },
+      {
+        "name": "KID ↓",
+        "group": "Distribution & Realism",
+        "direction": "down",
+        "decimals": 4,
+        "values": {
+          "SpND": 0.0527625763662116,
+          "Diffusion360": 0.0532687462126078,
+          "PanoDiff": 0.0850746695027973,
+          "PanoDiffusion": 0.0425263697497917,
+          "CauPano (Ours)": 0.0098427115281647
+        }
+      },
+      {
+        "name": "CLIP-FID ↓",
+        "group": "Distribution & Realism",
+        "direction": "down",
+        "decimals": 2,
+        "values": {
+          "SpND": 14.52996523502849,
+          "Diffusion360": 20.11526816006761,
+          "PanoDiff": 26.08718685106988,
+          "PanoDiffusion": 18.47706758438801,
+          "CauPano (Ours)": 9.113837887446664
+        }
+      },
+      {
+        "name": "Density ↑",
+        "group": "Distribution & Realism",
+        "direction": "up",
+        "decimals": 4,
+        "values": {
+          "SpND": 0.2239382239382239,
+          "Diffusion360": 0.2683397683397683,
+          "PanoDiff": 0.1683397683397683,
+          "PanoDiffusion": 0.2428571428571428,
+          "CauPano (Ours)": 0.7405405405405405
+        }
+      },
+      {
+        "name": "Coverage ↑",
+        "group": "Distribution & Realism",
+        "direction": "up",
+        "decimals": 4,
+        "values": {
+          "SpND": 0.3243243243243243,
+          "Diffusion360": 0.3030888030888031,
+          "PanoDiff": 0.277992277992278,
+          "PanoDiffusion": 0.3803088803088803,
+          "CauPano (Ours)": 0.832046332046332
+        }
+      },
+      {
+        "name": "FAED ↓",
+        "group": "360° Geometry & Seam",
+        "direction": "down",
+        "decimals": 2,
+        "values": {
+          "SpND": 22.8763366826436,
+          "Diffusion360": 18.24159710522045,
+          "PanoDiff": 47.23520442756829,
+          "PanoDiffusion": 98.17829181826856,
+          "CauPano (Ours)": 12.36589402743478
+        }
+      },
+      {
+        "name": "OmniFID ↓",
+        "group": "360° Geometry & Seam",
+        "direction": "down",
+        "decimals": 2,
+        "values": {
+          "SpND": 126.3367382450524,
+          "Diffusion360": 105.0821137094242,
+          "PanoDiff": 180.1975762113825,
+          "PanoDiffusion": 113.7779992759736,
+          "CauPano (Ours)": 78.62644631449427
+        }
+      },
+      {
+        "name": "FIDpole ↓",
+        "group": "360° Geometry & Seam",
+        "direction": "down",
+        "decimals": 2,
+        "values": {
+          "SpND": 137.6077652480849,
+          "Diffusion360": 103.9524919276576,
+          "PanoDiff": 200.5406319145023,
+          "PanoDiffusion": 111.3188890763174,
+          "CauPano (Ours)": 79.06977636826275
+        }
+      },
+      {
+        "name": "Local-DISTS ↓",
+        "group": "Fidelity & Cross-View Semantics",
+        "direction": "down",
+        "decimals": 4,
+        "values": {
+          "SpND": 0.1220984802973316,
+          "Diffusion360": 0.1196941682730862,
+          "PanoDiff": 0.1049393303836174,
+          "PanoDiffusion": 0.1944595704207549,
+          "CauPano (Ours)": 0.0428495644142268
+        }
+      },
+      {
+        "name": "Cube-LPIPS ↓",
+        "group": "Fidelity & Cross-View Semantics",
+        "direction": "down",
+        "decimals": 4,
+        "values": {
+          "SpND": 0.6450417584702469,
+          "Diffusion360": 0.6012637735496693,
+          "PanoDiff": 0.6252924021275923,
+          "PanoDiffusion": 0.6905457703025109,
+          "CauPano (Ours)": 0.5073645587967399
+        }
+      },
+      {
+        "name": "Nonfront-LPIPS ↓",
+        "group": "Fidelity & Cross-View Semantics",
+        "direction": "down",
+        "decimals": 4,
+        "values": {
+          "SpND": 0.7459878804370703,
+          "Diffusion360": 0.6909613307723668,
+          "PanoDiff": 0.7264299693945292,
+          "PanoDiffusion": 0.7663825384495802,
+          "CauPano (Ours)": 0.5936999046952107
+        }
+      },
+      {
+        "name": "Nonfront-CLIP-I ↑",
+        "group": "Fidelity & Cross-View Semantics",
+        "direction": "up",
+        "decimals": 4,
+        "values": {
+          "SpND": 0.764458044040157,
+          "Diffusion360": 0.7626920582935156,
+          "PanoDiff": 0.750254883614286,
+          "PanoDiffusion": 0.719937102329777,
+          "CauPano (Ours)": 0.8449154346605986
+        }
+      },
+      {
+        "name": "Nonfront-DINOv2 ↑",
+        "group": "Fidelity & Cross-View Semantics",
+        "direction": "up",
+        "decimals": 4,
+        "values": {
+          "SpND": 0.2488799648228491,
+          "Diffusion360": 0.272143682361832,
+          "PanoDiff": 0.2036187258054103,
+          "PanoDiffusion": 0.2167740745719542,
+          "CauPano (Ours)": 0.3527434125963027
+        }
+      }
+    ]
   }
 }
